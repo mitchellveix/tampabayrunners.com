@@ -1,0 +1,287 @@
+/* =========================================
+   BOARD OF DIRECTORS
+   ========================================= */
+
+/* MAIN CONTAINER */
+.bod-main {
+  box-sizing: border-box;
+  padding: 35px 75px !important;
+}
+
+/* =========================================
+   SECTION HEADING
+   ========================================= */
+
+.bod-main .bod-heading {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+}
+
+/* GREEN SLASH COLUMN */
+.bod-heading > .wp-block-column:first-child {
+  flex: 0 0 28px !important;
+  margin: 0 !important;
+}
+
+.bod-heading figure {
+  margin: 0 !important;
+}
+
+.bod-heading img {
+  display: block;
+  width: 28px;
+  height: auto;
+}
+
+/* HEADING TEXT */
+.bod-heading h2 {
+  margin: 0 !important;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* =========================================
+   MAIN BOARD GRID
+   ========================================= */
+
+.bod-main .bod-grid {
+  display: grid !important;
+  grid-template-columns:
+    minmax(0, 2fr)
+    repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* RESET WORDPRESS COLUMN SPACING */
+.bod-grid > .wp-block-column {
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* =========================================
+   INTRODUCTION
+   ========================================= */
+
+.bod-main .bod-intro {
+  padding-top: 15px !important;
+  padding-right: 10px !important;
+}
+
+.bod-intro p {
+  margin: 0 !important;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   BOARD MEMBER
+   ========================================= */
+
+.bod-main .bod-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0 !important;
+}
+
+/* CIRCULAR PHOTO */
+.bod-main .bod-photo {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 50%;
+  margin: 0 auto 10px !important;
+}
+
+.bod-main .bod-photo img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
+/* BOARD MEMBER NAME */
+.bod-main .bod-name {
+  width: 100%;
+  margin: 0 0 4px !important;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #101820;
+  text-align: center;
+}
+
+/* BOARD MEMBER TITLE */
+.bod-main .bod-title {
+  width: 100%;
+  margin: 0 !important;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #555555;
+  text-align: center;
+}
+
+/* =========================================
+   SMALL DESKTOP / LARGE TABLET
+   ========================================= */
+
+@media (max-width: 1200px) {
+
+  .bod-main {
+    padding: 35px 40px !important;
+  }
+
+  .bod-main .bod-grid {
+    gap: 16px !important;
+  }
+
+  .bod-main .bod-name {
+    font-size: 16px;
+  }
+
+  .bod-main .bod-intro p {
+    font-size: 16px;
+  }
+
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1024px) {
+
+  .bod-main {
+    padding: 30px !important;
+  }
+
+  .bod-main .bod-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px 15px !important;
+  }
+
+  /* INTRODUCTION ABOVE ALL FIVE MEMBERS */
+  .bod-main .bod-intro {
+    grid-column: 1 / -1;
+    padding: 0 !important;
+    max-width: 650px;
+  }
+
+  .bod-main .bod-heading {
+    margin-bottom: 15px !important;
+  }
+
+}
+
+/* =========================================
+   SMALL TABLET / LARGE MOBILE
+   ========================================= */
+
+@media (max-width: 767px) {
+
+  .bod-main {
+    padding: 30px 25px !important;
+  }
+
+  .bod-main .bod-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 25px 12px !important;
+  }
+
+  .bod-main .bod-intro {
+    grid-column: 1 / -1;
+  }
+
+  /* THREE MEMBERS IN FIRST ROW */
+  .bod-main .bod-member {
+    grid-column: span 2;
+  }
+
+  /* CENTER LAST TWO MEMBERS */
+  .bod-grid > .bod-member:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+
+  .bod-grid > .bod-member:nth-child(6) {
+    grid-column: 4 / span 2;
+  }
+
+  .bod-main .bod-photo {
+    max-width: 110px;
+  }
+
+  .bod-main .bod-name {
+    font-size: 16px;
+  }
+
+  .bod-main .bod-title {
+    font-size: 13px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+  .bod-main {
+    padding: 25px 20px !important;
+  }
+
+  .bod-main .bod-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px 15px !important;
+  }
+
+  .bod-main .bod-intro {
+    grid-column: 1 / -1;
+  }
+
+  .bod-grid > .bod-member {
+    grid-column: span 2;
+  }
+
+  .bod-grid > .bod-member:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  /* CENTER FINAL BOARD MEMBER */
+  .bod-grid > .bod-member:nth-child(6) {
+    grid-column: 2 / span 2;
+  }
+
+  .bod-main .bod-photo {
+    max-width: 120px;
+  }
+
+  .bod-heading h2 {
+    font-size: 26px;
+  }
+
+  .bod-heading > .wp-block-column:first-child {
+    flex-basis: 22px !important;
+  }
+
+  .bod-heading img {
+    width: 22px;
+  }
+
+}

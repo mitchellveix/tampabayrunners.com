@@ -38,6 +38,13 @@ function tampabayrunners_styles() {
         wp_get_theme()->get('Version')
     );
 
+    wp_enqueue_style(
+        'tampabayrunners-board-of-directors',
+        get_template_directory_uri() . '/assets/css/board-of-directors.css',
+        array('tampabayrunners-style'),
+        wp_get_theme()->get('Version')
+    );
+
 }
 
 add_action('wp_enqueue_scripts', 'tampabayrunners_styles');
@@ -106,6 +113,17 @@ function tampabayrunners_register_pattern_files(){
             'content' => file_get_contents(
                 get_template_directory() 
                 . '/patterns/primary-hero.php'
+            )
+        )
+    );
+
+    register_block_pattern(
+        'tampabayrunners/board-of-directors',
+        array(
+            'title' => 'Board of Directors',
+            'content' => file_get_contents(
+                get_template_directory() 
+                . '/patterns/board-of-directors.php'
             )
         )
     );

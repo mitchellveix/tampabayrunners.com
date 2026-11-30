@@ -1,0 +1,42 @@
+.footer-main {
+    color: var(--wp--preset--color--surface);
+    font-size: 15px;
+
+    .footer-nav {
+
+        a {
+            display: inline-block;
+            padding-bottom: 5px;
+            border-bottom: 3px solid transparent;
+            text-decoration: none;
+            transition: border-color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--wp--preset--color--accent);
+        }
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        padding-bottom: 25px;
+    }
+}
+
+@media (max-width: 1220px) {
+    .footer-container {
+        flex-direction: column !important;
+    }
+
+    .wp-container-core-navigation-is-layout-9cde91df {
+        row-gap: 0px !important;
+    }
+
+    .footer-main {
+        padding-left: 25px !important;
+        padding-right: 25px !important;
+    }
+}

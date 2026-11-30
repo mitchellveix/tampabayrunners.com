@@ -10,12 +10,33 @@ function tampabayrunners_styles() {
         wp_get_theme()->get('Version')
     );
 
-    // wp_enqueue_style(
-    //     'tampabayrunners-header',
-    //     get_template_directory_uri() . '/assets/css/header.css',
-    //     array('tampabayrunners-style'),
-    //     wp_get_theme()->get('Version')
-    // );
+    wp_enqueue_style(
+        'tampabayrunners-header',
+        get_template_directory_uri() . '/assets/css/header.css',
+        array('tampabayrunners-style'),
+        wp_get_theme()->get('Version')
+    );
+
+    wp_enqueue_style(
+        'tampabayrunners-footer',
+        get_template_directory_uri() . '/assets/css/footer.css',
+        array('tampabayrunners-style'),
+        wp_get_theme()->get('Version')
+    );
+
+    wp_enqueue_style(
+        'tampabayrunners-primary-hero',
+        get_template_directory_uri() . '/assets/css/primary-hero.css',
+        array('tampabayrunners-style'),
+        wp_get_theme()->get('Version')
+    );
+
+    wp_enqueue_style(
+        'tampabayrunners-two-column',
+        get_template_directory_uri() . '/assets/css/two-column.css',
+        array('tampabayrunners-style'),
+        wp_get_theme()->get('Version')
+    );
 
 }
 
@@ -36,15 +57,16 @@ add_action('wp_enqueue_scripts', 'tampabayrunners_styles');
 // add_action('wp_enqueue_scripts','tampabayrunners_enqueue_portfolio_filter_scripts');
 
 // Fonts //
-function tampabayrunners_enqueue_fonts() {
+function tbr_enqueue_fonts() {
     wp_enqueue_style(
         'tbr-google-fonts',
-        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap',
+        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap',
         array(),
         null
     );
 }
-add_action( 'wp_enqueue_scripts', 'tampabayrunners_enqueue_fonts' );
+add_action('wp_enqueue_scripts', 'tbr_enqueue_fonts');
+add_action('enqueue_block_editor_assets', 'tbr_enqueue_fonts');
 
 // Patterns //
 function tampabayrunners_register_patterns(){
@@ -66,16 +88,27 @@ add_action(
 //Pattern files //
 function tampabayrunners_register_pattern_files(){
 
-    // register_block_pattern(
-    //     'tampabayrunners/hero',
-    //     array(
-    //         'title' => 'Hero',
-    //         'content' => file_get_contents(
-    //             get_template_directory() 
-    //             . '/patterns/hero.php'
-    //         )
-    //     )
-    // );
+    register_block_pattern(
+        'tampabayrunners/two-column',
+        array(
+            'title' => 'Two Column',
+            'content' => file_get_contents(
+                get_template_directory() 
+                . '/patterns/two-column.php'
+            )
+        )
+    );
+
+    register_block_pattern(
+        'tampabayrunners/primary-hero',
+        array(
+            'title' => 'Primary Hero',
+            'content' => file_get_contents(
+                get_template_directory() 
+                . '/patterns/primary-hero.php'
+            )
+        )
+    );
 
 }
 

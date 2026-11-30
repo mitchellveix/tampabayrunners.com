@@ -1,0 +1,470 @@
+
+/* =========================================
+   MAIN SECTION
+========================================= */
+
+.two-column-main {
+  box-sizing: border-box;
+  padding-left: clamp(20px, 5vw, 75px) !important;
+  padding-right: clamp(20px, 5vw, 75px) !important;
+}
+
+/* MAIN TWO-COLUMN GRID */
+
+.tbr-event-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px !important;
+  align-items: stretch !important;
+  width: 100%;
+  margin: 0 auto !important;
+}
+
+.tbr-event-grid > .wp-block-column {
+  min-width: 0;
+  width: 100%;
+  margin: 0 !important;
+  display: flex;
+}
+
+/* =========================================
+   EVENT CARD
+========================================= */
+
+.tbr-event-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 255px;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+  box-sizing: border-box;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* INNER PHOTO / CONTENT LAYOUT */
+
+.tbr-event-inner {
+  display: grid !important;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  gap: 0 !important;
+  align-items: stretch !important;
+  flex: 1;
+  width: 100%;
+  min-height: 255px;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.tbr-event-inner > .wp-block-column {
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0;
+}
+
+/* =========================================
+   PHOTO COLUMN
+========================================= */
+
+.tbr-event-inner > .img-column {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--wp--preset--color--accent);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    79% 100%,
+    0 100%
+  );
+  z-index: 1;
+}
+
+/* LIME DIAGONAL BORDER */
+
+.tbr-event-inner > .img-column::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wp--preset--color--accent);
+  z-index: 0;
+}
+
+/* IMAGE WITHIN DIAGONAL */
+
+.tbr-event-photo {
+  position: absolute;
+  inset: 0 7px 0 0;
+  width: auto;
+  height: auto;
+  max-width: none !important;
+  margin: 0 !important;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    79% 100%,
+    0 100%
+  );
+  z-index: 1;
+}
+
+.tbr-event-photo img {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+}
+
+/* =========================================
+   CONTENT AREA
+========================================= */
+
+.tbr-event-content {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 20px 18px 20px 8px;
+  box-sizing: border-box;
+}
+
+/* OVERRIDE WORDPRESS BLOCK SPACING */
+
+.tbr-event-content > * {
+  width: 100%;
+  min-width: 0;
+  max-width: none !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   ICON AND TEXT ROWS
+========================================= */
+
+.tbr-event-content > .wp-block-columns {
+  display: grid !important;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100%;
+  margin: 0 !important;
+}
+
+.tbr-event-content > .wp-block-columns > .wp-block-column {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0 !important;
+  padding: 0;
+}
+
+/* ICON CONTAINER */
+
+.tbr-event-content > .wp-block-columns > .wp-block-column:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ICONS */
+
+.tbr-event-content .wp-block-icon,
+.tbr-event-content .wp-block-image {
+  margin: 0 !important;
+}
+
+.tbr-event-content .wp-block-icon svg,
+.tbr-event-content .wp-block-image img {
+  display: block;
+  width: 28px !important;
+  height: auto !important;
+}
+
+/* HEADING ICON */
+
+.tbr-event-content > .wp-block-columns:first-child {
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px !important;
+  margin-bottom: 4px !important;
+}
+
+.tbr-event-content > .wp-block-columns:first-child svg,
+.tbr-event-content > .wp-block-columns:first-child img {
+  width: 35px !important;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+/* HEADINGS */
+
+.tbr-event-content h2,
+.tbr-event-content h3 {
+  color: var(--wp--preset--color--primary);
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 !important;
+  overflow-wrap: break-word;
+}
+
+/* BODY TEXT */
+
+.tbr-event-content p {
+  color: var(--wp--preset--color--primary);
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 !important;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+/* LINKS */
+
+.tbr-event-content a {
+  color: var(--wp--preset--color--secondary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tbr-event-content a:hover,
+.tbr-event-content a:focus-visible {
+  text-decoration: underline;
+}
+
+/* =========================================
+   STRAWBERRY RACE DISTANCE LABEL
+========================================= */
+
+.tbr-event-content .tbr-race-distances {
+  display: block;
+  align-self: stretch;
+  background: var(--wp--preset--color--accent);
+  color: var(--wp--preset--color--primary);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 16px !important;
+  line-height: 1.4;
+  white-space: normal;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  text-align: center !important;
+}
+
+/* =========================================
+   LARGE TABLET
+   801px - 1200px
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .two-column-main {
+    padding-left: 25px !important;
+    padding-right: 25px !important;
+  }
+
+  .tbr-event-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 780px !important;
+    gap: 20px !important;
+  }
+
+  .tbr-event-card {
+    min-height: 280px;
+  }
+
+  .tbr-event-inner {
+    grid-template-columns: minmax(0, 50fr) minmax(0, 50fr);
+    min-height: 280px;
+  }
+
+  .tbr-event-content {
+    padding: 25px 25px 25px 12px;
+    gap: 10px;
+  }
+
+  .tbr-event-content h2,
+  .tbr-event-content h3 {
+    font-size: 24px;
+  }
+
+  .tbr-event-content p {
+    font-size: 15px;
+  }
+
+}
+
+/* =========================================
+   SMALL TABLET
+   601px - 800px
+========================================= */
+
+@media (max-width: 800px) {
+
+  .tbr-event-grid {
+    max-width: 680px !important;
+  }
+
+  .tbr-event-card {
+    min-height: 260px;
+  }
+
+  .tbr-event-inner {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    min-height: 260px;
+  }
+
+  .tbr-event-content {
+    padding: 20px 20px 20px 8px;
+    gap: 8px;
+  }
+
+  .tbr-event-content h2,
+  .tbr-event-content h3 {
+    font-size: 22px;
+  }
+
+  .tbr-event-content p {
+    font-size: 14px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+   600px AND BELOW
+========================================= */
+
+@media (max-width: 600px) {
+
+  .two-column-main {
+    padding: 20px 16px !important;
+  }
+
+  .tbr-event-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px !important;
+    max-width: 460px !important;
+  }
+
+  .tbr-event-card {
+    min-height: 0;
+    border-radius: 15px;
+  }
+
+  .tbr-event-inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  /* MOVE PHOTO ABOVE CONTENT */
+
+  .tbr-event-inner > .img-column {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 91%,
+      0 100%
+    );
+  }
+
+  /* HORIZONTAL DIAGONAL BORDER */
+
+  .tbr-event-photo {
+    inset: 0 0 7px 0;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 91%,
+      0 100%
+    );
+  }
+
+  .tbr-event-photo img {
+    object-position: center;
+  }
+
+  /* MOBILE CONTENT */
+
+  .tbr-event-content {
+    height: auto;
+    padding: 20px 22px 24px;
+    gap: 12px;
+  }
+
+  /* MOBILE ICON ROWS */
+
+  .tbr-event-content > .wp-block-columns {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px !important;
+  }
+
+  .tbr-event-content > .wp-block-columns:first-child {
+    grid-template-columns: 35px minmax(0, 1fr);
+    gap: 10px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .tbr-event-content h2,
+  .tbr-event-content h3 {
+    font-size: 24px;
+    line-height: 1.15;
+  }
+
+  .tbr-event-content p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .tbr-event-content .tbr-race-distances {
+    font-size: 15px !important;
+    padding: 10px;
+  }
+
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+   360px AND BELOW
+========================================= */
+
+@media (max-width: 360px) {
+
+  .two-column-main {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .tbr-event-content {
+    padding: 16px;
+  }
+
+  .tbr-event-content h2,
+  .tbr-event-content h3 {
+    font-size: 21px;
+  }
+
+  .tbr-event-content .tbr-race-distances {
+    font-size: 14px !important;
+  }
+
+}

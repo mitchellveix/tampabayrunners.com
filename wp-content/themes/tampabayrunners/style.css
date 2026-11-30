@@ -5,3 +5,32 @@ Version: 1.0
 Description: Custom Block Theme for Tampa Bay Runners
 Text Domain: tampabayrunners
 */
+
+.front-page-history-main {
+    a {
+        text-decoration: none;
+        color: var(--wp--preset--color--secondary);
+        font-weight: 700;
+    }
+}
+
+@media (max-width: 1000px) {
+    .front-page-history-main {
+        .history-column {
+            flex-direction: column !important;
+        }
+
+        .history-image {
+            flex-basis: 0 !important;
+            margin: 0 auto;
+        }
+    }
+}
+
+@media (max-width: 650px) {
+    .front-page-history-main {
+        padding-left: 25px !important;
+        padding-right: 25px !important;
+    }
+}
+

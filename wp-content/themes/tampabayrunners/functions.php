@@ -45,6 +45,13 @@ function tampabayrunners_styles() {
         wp_get_theme()->get('Version')
     );
 
+    wp_enqueue_style(
+        'tampabayrunners-banner',
+        get_template_directory_uri() . '/assets/css/banner.css',
+        array('tampabayrunners-style'),
+        wp_get_theme()->get('Version')
+    );
+
 }
 
 add_action('wp_enqueue_scripts', 'tampabayrunners_styles');
@@ -124,6 +131,17 @@ function tampabayrunners_register_pattern_files(){
             'content' => file_get_contents(
                 get_template_directory() 
                 . '/patterns/board-of-directors.php'
+            )
+        )
+    );
+
+    register_block_pattern(
+        'tampabayrunners/banner',
+        array(
+            'title' => 'Banner',
+            'content' => file_get_contents(
+                get_template_directory() 
+                . '/patterns/banner.php'
             )
         )
     );

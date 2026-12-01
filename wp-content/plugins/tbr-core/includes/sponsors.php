@@ -377,6 +377,7 @@ function tbr_sponsors_shortcode( $atts ) {
     <section
         class="tbr-sponsors"
         id="<?php echo esc_attr( $slider_id ); ?>"
+        aria-roledescription="carousel"
         aria-label="<?php echo esc_attr(
             $atts['title'] ?: 'Our Sponsors'
         ); ?>"
@@ -573,6 +574,13 @@ function tbr_sponsors_shortcode( $atts ) {
             </div>
 
         </div>
+
+        <div
+            class="tbr-sponsors-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        ></div>
 
     </section>
 

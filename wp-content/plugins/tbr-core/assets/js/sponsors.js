@@ -1,369 +1,157 @@
-
 /* =========================================
    TAMPA BAY RUNNERS
-   SPONSORS - INFINITE SLIDER
+   SPONSORS CAROUSEL
 ========================================= */
 
 (function () {
 
     'use strict';
 
-
-    /* =========================================
-       1. INITIALIZE SPONSOR SLIDERS
-    ========================================= */
-
-    function initSponsorSliders() {
-
-        const sliders = document.querySelectorAll(
-            '.tbr-sponsors'
-        );
-
-        sliders.forEach(initSponsorSlider);
-    }
-
-
-    /* =========================================
-       2. INDIVIDUAL SLIDER
-    ========================================= */
-
     function initSponsorSlider(slider) {
 
-        // Prevent duplicate initialization.
         if (slider.classList.contains('is-initialized')) {
             return;
         }
 
-        const viewport = slider.querySelector(
-            '.tbr-sponsors-viewport'
-        );
+        const viewport = slider.querySelector('.tbr-sponsors-viewport');
+        const track = slider.querySelector('.tbr-sponsors-track');
+        const navigation = slider.querySelector('.tbr-sponsors-navigation');
+        const prev = slider.querySelector('.tbr-sponsors-prev');
+        const next = slider.querySelector('.tbr-sponsors-next');
+        const dots = slider.querySelector('.tbr-sponsors-dots');
 
-        const track = slider.querySelector(
-            '.tbr-sponsors-track'
-        );
-
-        const navigation = slider.querySelector(
-            '.tbr-sponsors-navigation'
-        );
-
-        const prevButton = slider.querySelector(
-            '.tbr-sponsors-prev'
-        );
-
-        const nextButton = slider.querySelector(
-            '.tbr-sponsors-next'
-        );
-
-        const dotsContainer = slider.querySelector(
-            '.tbr-sponsors-dots'
-        );
-
-        // Confirm all required elements exist.
-        if (
-            !viewport ||
-            !track ||
-            !navigation ||
-            !prevButton ||
-            !nextButton ||
-            !dotsContainer
-        ) {
+        if (!viewport || !track || !navigation || !prev || !next || !dots) {
             return;
         }
 
-        const originalSlides = Array.from(
-            track.children
-        ).filter(function (item) {
-            return item.classList.contains(
-                'tbr-sponsor-item'
-            );
-        });
+        const originals = Array.from(track.children).filter(
+            el => el.classList.contains('tbr-sponsor-item')
+        );
 
-        const totalSlides = originalSlides.length;
+        const total = originals.length;
 
-        if (!totalSlides) {
+        if (!total) {
             return;
         }
 
 
         /* =========================================
-           3. SLIDER VARIABLES
+           1. ACCESSIBLE STATUS
         ========================================= */
 
-        let visibleSlides = 5;
-        let cloneCount = 0;
-        let currentIndex = 0;
-        let slideWidth = 0;
-        let slideGap = 0;
-        let isAnimating = false;
-        let canSlide = false;
-        let resizeTimer;
-        let transitionTimer;
+        let status = slider.querySelector('.tbr-sponsors-status');
 
-        const reducedMotion = window.matchMedia(
+        if (!status) {
+
+            status = document.createElement('div');
+
+            status.className = 'tbr-sponsors-status';
+
+            status.setAttribute('role', 'status');
+            status.setAttribute('aria-live', 'polite');
+            status.setAttribute('aria-atomic', 'true');
+
+            slider.appendChild(status);
+        }
+
+        slider.setAttribute('aria-roledescription', 'carousel');
+
+        if (
+            !slider.hasAttribute('aria-label') &&
+            !slider.hasAttribute('aria-labelledby')
+        ) {
+            slider.setAttribute('aria-label', 'Our Sponsors');
+        }
+
+
+        /* =========================================
+           2. SLIDER VARIABLES
+        ========================================= */
+
+        const motion = window.matchMedia(
             '(prefers-reduced-motion: reduce)'
         );
 
+        let visible = 5;
+        let clones = 0;
+        let index = 0;
+        let step = 0;
+
+        let canSlide = false;
+        let animating = false;
+        let timer;
+        let resizeTimer;
+
+        let pointer = null;
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let distance = 0;
+
+        let suppressClick = false;
+        let clickTimer;
+
+        const dragThreshold = 8;
+        const swipeThreshold = 50;
+
+        const mod = n => ((n % total) + total) % total;
+
+        const realIndex = () => mod(index - clones);
+
+        const cards = () => Array.from(track.children).filter(
+            el => el.classList.contains('tbr-sponsor-item')
+        );
+
 
         /* =========================================
-           4. GET RESPONSIVE SETTINGS
+           3. INFINITE TRACK
         ========================================= */
 
-        function getVisibleSlides() {
+        function cloneCard(card) {
 
-            const styles = window.getComputedStyle(
-                slider
-            );
+            const copy = card.cloneNode(true);
 
-            const value = parseInt(
-                styles.getPropertyValue(
-                    '--sponsor-visible'
-                ),
-                10
-            );
+            copy.classList.add('is-clone');
 
-            return Math.max(1, value || 5);
-        }
+            copy.removeAttribute('id');
 
-
-        /* =========================================
-           5. CREATE TEMPORARY CLONES
-        ========================================= */
-
-        function createClone(slide) {
-
-            const clone = slide.cloneNode(true);
-
-            clone.classList.add('is-clone');
-
-            clone.setAttribute(
-                'aria-hidden',
-                'true'
-            );
-
-            // Prevent duplicate keyboard focus.
-            clone.querySelectorAll(
-                'a, button, input, select, textarea, [tabindex]'
-            ).forEach(function (element) {
-
-                element.setAttribute(
-                    'tabindex',
-                    '-1'
-                );
-
+            copy.querySelectorAll('[id]').forEach(el => {
+                el.removeAttribute('id');
             });
 
-            // Prevent duplicate HTML IDs.
-            clone.removeAttribute('id');
-
-            clone.querySelectorAll('[id]').forEach(
-                function (element) {
-                    element.removeAttribute('id');
-                }
-            );
-
-            // Ensure cloned logos are ready to display.
-            clone.querySelectorAll('img').forEach(
-                function (image) {
-                    image.loading = 'eager';
-                }
-            );
-
-            return clone;
-        }
-
-
-        /* =========================================
-           6. REMOVE EXISTING CLONES
-        ========================================= */
-
-        function removeClones() {
-
-            track.querySelectorAll(
-                '.is-clone'
-            ).forEach(function (clone) {
-
-                clone.remove();
-
+            copy.querySelectorAll('img').forEach(img => {
+                img.loading = 'eager';
             });
+
+            return copy;
         }
 
-
-        /* =========================================
-           7. BUILD INFINITE TRACK
-        ========================================= */
-
-        function buildClones() {
-
-            cloneCount = visibleSlides;
-
-            const before = document.createDocumentFragment();
-            const after = document.createDocumentFragment();
-
-            originalSlides
-                .slice(-cloneCount)
-                .forEach(function (slide) {
-
-                    before.appendChild(
-                        createClone(slide)
-                    );
-
-                });
-
-            originalSlides
-                .slice(0, cloneCount)
-                .forEach(function (slide) {
-
-                    after.appendChild(
-                        createClone(slide)
-                    );
-
-                });
-
-            track.insertBefore(
-                before,
-                track.firstChild
-            );
-
-            track.appendChild(after);
-        }
-
-
-        /* =========================================
-           8. CALCULATE CARD DIMENSIONS
-        ========================================= */
-
-        function calculateDimensions() {
-
-            slideWidth = originalSlides[0]
-                .getBoundingClientRect().width;
-
-            const styles = window.getComputedStyle(
-                track
-            );
-
-            slideGap = parseFloat(
-                styles.columnGap
-            ) || 0;
-        }
-
-
-        /* =========================================
-           9. POSITION SLIDER TRACK
-        ========================================= */
-
-        function setPosition(animate) {
-
-            const distance = currentIndex *
-                (slideWidth + slideGap);
+        function position(animate, offset = 0) {
 
             track.style.transition =
-                animate && !reducedMotion.matches
-                    ? ''
-                    : 'none';
+                animate && !motion.matches ? '' : 'none';
 
             track.style.transform =
-                'translate3d(' +
-                (-distance) +
-                'px, 0, 0)';
+                `translate3d(${-index * step + offset}px, 0, 0)`;
         }
 
 
         /* =========================================
-           10. GET CURRENT ORIGINAL INDEX
-        ========================================= */
-
-        function getRealIndex() {
-
-            return (
-                (
-                    (currentIndex - cloneCount) %
-                    totalSlides
-                ) + totalSlides
-            ) % totalSlides;
-        }
-
-
-        /* =========================================
-           11. CREATE PAGINATION DOTS
-        ========================================= */
-
-        function buildDots() {
-
-            dotsContainer.innerHTML = '';
-
-            const totalPages = Math.ceil(
-                totalSlides / visibleSlides
-            );
-
-            for (let i = 0; i < totalPages; i++) {
-
-                const dot = document.createElement(
-                    'button'
-                );
-
-                dot.type = 'button';
-
-                dot.className =
-                    'tbr-sponsors-dot';
-
-                dot.setAttribute(
-                    'aria-label',
-                    'Show sponsor group ' + (i + 1)
-                );
-
-                dot.addEventListener(
-                    'click',
-                    function () {
-
-                        if (isAnimating || !canSlide) {
-                            return;
-                        }
-
-                        const targetIndex =
-                            i * visibleSlides;
-
-                        if (targetIndex === getRealIndex()) {
-                            return;
-                        }
-
-                        currentIndex =
-                            cloneCount + targetIndex;
-
-                        animateTrack();
-                    }
-                );
-
-                dotsContainer.appendChild(dot);
-            }
-
-            updateDots();
-        }
-
-
-        /* =========================================
-           12. UPDATE ACTIVE PAGINATION DOT
+           4. UPDATE PAGINATION DOTS
         ========================================= */
 
         function updateDots() {
 
-            const activePage = Math.floor(
-                getRealIndex() / visibleSlides
-            );
+            const page = Math.floor(realIndex() / visible);
 
-            const dots = dotsContainer.querySelectorAll(
-                '.tbr-sponsors-dot'
-            );
-
-            dots.forEach(function (dot, index) {
-
-                const isActive = index === activePage;
+            Array.from(dots.children).forEach((dot, i) => {
 
                 dot.classList.toggle(
                     'is-active',
-                    isActive
+                    i === page
                 );
 
-                if (isActive) {
+                if (i === page) {
 
                     dot.setAttribute(
                         'aria-current',
@@ -375,70 +163,57 @@
                     dot.removeAttribute(
                         'aria-current'
                     );
-
                 }
             });
         }
 
 
         /* =========================================
-           13. UPDATE KEYBOARD ACCESSIBILITY
+           5. UPDATE ACCESSIBILITY
         ========================================= */
 
         function updateAccessibility() {
 
-            const slides = Array.from(
-                track.querySelectorAll(
-                    '.tbr-sponsor-item'
-                )
-            );
+            cards().forEach((card, i) => {
 
-            slides.forEach(function (slide, index) {
-
-                const isClone = slide.classList.contains(
-                    'is-clone'
+                const shown = !canSlide || (
+                    i >= index &&
+                    i < index + visible
                 );
 
-                const isVisible = !canSlide || (
-                    index >= currentIndex &&
-                    index < currentIndex + visibleSlides
-                );
+                if (
+                    !shown &&
+                    card.contains(document.activeElement)
+                ) {
 
-                const isAccessible =
-                    isVisible && !isClone;
+                    next.focus({
+                        preventScroll: true
+                    });
+                }
 
-                if (isAccessible) {
+                card.toggleAttribute('inert', !shown);
 
-                    slide.removeAttribute(
-                        'aria-hidden'
-                    );
+                if (shown) {
+
+                    card.removeAttribute('aria-hidden');
 
                 } else {
 
-                    slide.setAttribute(
+                    card.setAttribute(
                         'aria-hidden',
                         'true'
                     );
-
                 }
 
-                slide.querySelectorAll(
-                    'a'
-                ).forEach(function (link) {
+                card.querySelectorAll('a').forEach(link => {
 
-                    if (isAccessible) {
+                    if (shown) {
 
-                        link.removeAttribute(
-                            'tabindex'
-                        );
+                        link.removeAttribute('tabindex');
 
                     } else {
 
-                        link.setAttribute(
-                            'tabindex',
-                            '-1'
-                        );
-
+                        link.setAttribute('tabindex', '-1');
                     }
                 });
             });
@@ -446,174 +221,557 @@
 
 
         /* =========================================
-           14. COMPLETE SLIDE TRANSITION
+           6. SCREEN READER ANNOUNCEMENTS
         ========================================= */
 
-        function finishTransition() {
+        function announce() {
 
-            if (!isAnimating) {
+            if (!canSlide) {
                 return;
             }
 
-            window.clearTimeout(transitionTimer);
+            const names = Array.from(
+                { length: visible },
+                (_, i) => {
 
-            // Reached the cloned slides at the end.
-            if (
-                currentIndex >=
-                totalSlides + cloneCount
-            ) {
+                    const img = originals[
+                        mod(realIndex() + i)
+                    ].querySelector('img');
 
-                currentIndex -= totalSlides;
+                    return img ? img.alt : '';
 
-                setPosition(false);
-            }
+                }
+            ).filter(Boolean);
 
-            // Reached the cloned slides at the start.
-            if (currentIndex < cloneCount) {
-
-                currentIndex += totalSlides;
-
-                setPosition(false);
-            }
-
-            // Apply the instant repositioning.
-            void track.offsetWidth;
-
-            isAnimating = false;
-
-            updateDots();
-            updateAccessibility();
+            status.textContent =
+                `Showing sponsors: ${names.join(', ')}. ` +
+                `${total} sponsors in total.`;
         }
 
 
         /* =========================================
-           15. ANIMATE SLIDER
+           7. BUILD PAGINATION DOTS
         ========================================= */
 
-        function animateTrack() {
+        function buildDots() {
 
-            isAnimating = true;
+            dots.replaceChildren();
 
-            // Ensure the previous position is applied.
-            void track.offsetWidth;
+            const totalPages = Math.ceil(total / visible);
 
-            setPosition(true);
-            updateDots();
+            for (let i = 0; i < totalPages; i++) {
 
-            if (reducedMotion.matches) {
+                const dot = document.createElement('button');
 
-                finishTransition();
-                return;
+                dot.type = 'button';
 
+                dot.className = 'tbr-sponsors-dot';
+
+                dot.setAttribute(
+                    'aria-label',
+                    `Show sponsor group ${i + 1}`
+                );
+
+                if (track.id) {
+
+                    dot.setAttribute(
+                        'aria-controls',
+                        track.id
+                    );
+                }
+
+                dot.addEventListener('click', () => {
+
+                    goTo(clones + i * visible);
+
+                });
+
+                dots.appendChild(dot);
             }
 
-            // Fallback if transitionend does not fire.
-            window.clearTimeout(transitionTimer);
-
-            transitionTimer = window.setTimeout(
-                finishTransition,
-                600
-            );
+            updateDots();
         }
 
 
         /* =========================================
-           16. NEXT AND PREVIOUS NAVIGATION
+           8. COMPLETE SLIDE TRANSITION
         ========================================= */
 
-        function moveSlider(direction) {
+        function finish() {
 
-            if (isAnimating || !canSlide) {
+            if (!animating) {
                 return;
             }
 
-            currentIndex += direction;
+            clearTimeout(timer);
 
-            animateTrack();
-        }
+            const focusedCard =
+                document.activeElement?.closest(
+                    '.tbr-sponsor-item'
+                );
 
-        prevButton.addEventListener(
-            'click',
-            function () {
-                moveSlider(-1);
-            }
-        );
+            const focusedIndex =
+                cards().indexOf(focusedCard);
 
-        nextButton.addEventListener(
-            'click',
-            function () {
-                moveSlider(1);
-            }
-        );
+            const focusedReal = focusedIndex >= 0
+                ? mod(focusedIndex - clones)
+                : -1;
 
-        track.addEventListener(
-            'transitionend',
-            function (event) {
+            // Reposition to the original sponsor group.
+            index = clones + realIndex();
+
+            position(false);
+
+            void track.offsetWidth;
+
+            animating = false;
+
+            updateDots();
+
+            // Preserve keyboard focus when wrapping.
+            if (focusedReal >= 0) {
+
+                const replacement = cards()
+                    .slice(index, index + visible)
+                    .find((card, i) =>
+                        mod(index + i - clones) === focusedReal
+                    );
 
                 if (
-                    event.target === track &&
-                    event.propertyName === 'transform'
+                    replacement &&
+                    replacement !== focusedCard
                 ) {
 
-                    finishTransition();
+                    replacement.removeAttribute('inert');
 
+                    replacement.removeAttribute(
+                        'aria-hidden'
+                    );
+
+                    const link =
+                        replacement.querySelector('a');
+
+                    if (link) {
+
+                        link.removeAttribute('tabindex');
+
+                        link.focus({
+                            preventScroll: true
+                        });
+                    }
                 }
             }
-        );
+
+            updateAccessibility();
+
+            announce();
+        }
 
 
         /* =========================================
-           17. KEYBOARD ARROW NAVIGATION
+           9. ANIMATE SLIDER
         ========================================= */
 
-        navigation.addEventListener(
-            'keydown',
-            function (event) {
+        function animate() {
 
-                if (event.key === 'ArrowLeft') {
+            animating = true;
 
-                    event.preventDefault();
+            void track.offsetWidth;
 
-                    moveSlider(-1);
+            position(true);
 
-                }
+            updateDots();
 
-                if (event.key === 'ArrowRight') {
+            if (motion.matches) {
 
-                    event.preventDefault();
+                finish();
 
-                    moveSlider(1);
-
-                }
+                return;
             }
-        );
+
+            clearTimeout(timer);
+
+            // Fallback if transitionend does not fire.
+            timer = setTimeout(finish, 600);
+        }
 
 
         /* =========================================
-           18. BUILD / REBUILD SLIDER
+           10. NAVIGATION CONTROLS
         ========================================= */
 
-        function setupSlider() {
+        function goTo(target) {
 
-            const previousIndex = canSlide
-                ? getRealIndex()
+            if (
+                !canSlide ||
+                animating ||
+                pointer !== null ||
+                target === index
+            ) {
+                return;
+            }
+
+            index = target;
+
+            animate();
+        }
+
+        prev.addEventListener('click', () => {
+
+            goTo(index - 1);
+
+        });
+
+        next.addEventListener('click', () => {
+
+            goTo(index + 1);
+
+        });
+
+        track.addEventListener('transitionend', event => {
+
+            if (
+                event.target === track &&
+                event.propertyName === 'transform'
+            ) {
+
+                finish();
+            }
+        });
+
+
+        /* =========================================
+           11. KEYBOARD NAVIGATION
+        ========================================= */
+
+        navigation.addEventListener('keydown', event => {
+
+            if (
+                !canSlide ||
+                animating ||
+                pointer !== null
+            ) {
+                return;
+            }
+
+            const targets = {
+
+                ArrowLeft: index - 1,
+
+                ArrowRight: index + 1,
+
+                Home: clones,
+
+                End: clones + total - 1
+            };
+
+            if (
+                Object.prototype.hasOwnProperty.call(
+                    targets,
+                    event.key
+                )
+            ) {
+
+                event.preventDefault();
+
+                goTo(targets[event.key]);
+            }
+        });
+
+
+        /* =========================================
+           12. RESET DRAG STATE
+        ========================================= */
+
+        function resetDrag() {
+
+            const id = pointer;
+
+            pointer = null;
+
+            dragging = false;
+
+            distance = 0;
+
+            slider.classList.remove('is-dragging');
+
+            if (
+                id !== null &&
+                viewport.hasPointerCapture(id)
+            ) {
+
+                viewport.releasePointerCapture(id);
+            }
+        }
+
+
+        /* =========================================
+           13. START MOUSE DRAG OR TOUCH SWIPE
+        ========================================= */
+
+        viewport.addEventListener('pointerdown', event => {
+
+            if (
+                !canSlide ||
+                animating ||
+                pointer !== null ||
+                !event.isPrimary ||
+                (
+                    event.pointerType === 'mouse' &&
+                    event.button !== 0
+                )
+            ) {
+                return;
+            }
+
+            clearTimeout(clickTimer);
+
+            suppressClick = false;
+
+            pointer = event.pointerId;
+
+            startX = event.clientX;
+
+            startY = event.clientY;
+
+            distance = 0;
+        });
+
+
+        /* =========================================
+           14. MOVE SLIDER DURING DRAG
+        ========================================= */
+
+        window.addEventListener('pointermove', event => {
+
+            if (
+                pointer === null ||
+                event.pointerId !== pointer
+            ) {
+                return;
+            }
+
+            const dx = event.clientX - startX;
+
+            const dy = event.clientY - startY;
+
+            if (!dragging) {
+
+                // Preserve normal vertical page scrolling.
+                if (
+                    Math.abs(dy) > dragThreshold &&
+                    Math.abs(dy) > Math.abs(dx)
+                ) {
+
+                    resetDrag();
+
+                    return;
+                }
+
+                if (Math.abs(dx) < dragThreshold) {
+                    return;
+                }
+
+                dragging = true;
+
+                suppressClick = true;
+
+                slider.classList.add('is-dragging');
+
+                viewport.setPointerCapture(
+                    event.pointerId
+                );
+            }
+
+            if (event.cancelable) {
+
+                event.preventDefault();
+            }
+
+            // Limit dragging to one sponsor position.
+            distance = Math.max(
+                -step,
+                Math.min(step, dx)
+            );
+
+            position(false, distance);
+
+        }, { passive: false });
+
+
+        /* =========================================
+           15. FINISH DRAGGING
+        ========================================= */
+
+        function endDrag(event, cancelled = false) {
+
+            if (
+                pointer === null ||
+                event.pointerId !== pointer
+            ) {
+                return;
+            }
+
+            const wasDragging = dragging;
+
+            const dx = distance;
+
+            resetDrag();
+
+            if (!wasDragging) {
+                return;
+            }
+
+            clearTimeout(clickTimer);
+
+            clickTimer = setTimeout(() => {
+
+                suppressClick = false;
+
+            }, 400);
+
+            const threshold = Math.min(
+                swipeThreshold,
+                step * 0.25
+            );
+
+            if (!cancelled && dx <= -threshold) {
+
+                index++;
+
+            } else if (!cancelled && dx >= threshold) {
+
+                index--;
+            }
+
+            // Advance or snap back into position.
+            animate();
+        }
+
+        window.addEventListener('pointerup', event => {
+
+            endDrag(event);
+
+        });
+
+        window.addEventListener('pointercancel', event => {
+
+            endDrag(event, true);
+
+        });
+
+        viewport.addEventListener('lostpointercapture', event => {
+
+            endDrag(event, true);
+
+        });
+
+
+        /* =========================================
+           16. PREVENT NATIVE IMAGE DRAGGING
+        ========================================= */
+
+        viewport.addEventListener('dragstart', event => {
+
+            if (canSlide) {
+
+                event.preventDefault();
+            }
+        });
+
+
+        /* =========================================
+           17. PREVENT ACCIDENTAL LINK CLICKS
+        ========================================= */
+
+        viewport.addEventListener('click', event => {
+
+            // Preserve keyboard-generated clicks.
+            if (
+                suppressClick &&
+                event.detail !== 0
+            ) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                suppressClick = false;
+            }
+
+        }, true);
+
+
+        /* =========================================
+           18. RESPONSIVE SLIDER SETUP
+        ========================================= */
+
+        function setup() {
+
+            const previous = canSlide
+                ? realIndex()
                 : 0;
 
-            window.clearTimeout(transitionTimer);
+            const focused = document.activeElement;
 
-            isAnimating = false;
+            const oldCards = cards();
+
+            const oldCardIndex = oldCards.indexOf(
+                focused?.closest('.tbr-sponsor-item')
+            );
+
+            const focusedReal = oldCardIndex >= 0
+                ? mod(oldCardIndex - clones)
+                : -1;
+
+            const navFocused =
+                navigation.contains(focused);
+
+            const dotIndex =
+                Array.from(dots.children).indexOf(focused);
+
+            clearTimeout(timer);
+
+            resetDrag();
+
+            animating = false;
 
             track.style.transition = 'none';
+
             track.style.transform = 'none';
 
-            removeClones();
 
-            visibleSlides = getVisibleSlides();
+            /* REMOVE EXISTING CLONES */
 
-            canSlide = totalSlides > visibleSlides;
+            track.querySelectorAll('.is-clone').forEach(el => {
 
-            cloneCount = 0;
-            currentIndex = 0;
+                el.remove();
+
+            });
+
+
+            /* GET RESPONSIVE SETTINGS */
+
+            visible = Math.max(
+                1,
+                parseInt(
+                    getComputedStyle(slider).getPropertyValue(
+                        '--sponsor-visible'
+                    ),
+                    10
+                ) || 5
+            );
+
+            canSlide = total > visible;
+
+            clones = canSlide ? visible : 0;
+
+            index = canSlide
+                ? clones + previous
+                : 0;
+
+
+            /* UPDATE SLIDER CLASSES */
 
             slider.classList.toggle(
                 'has-slider',
@@ -629,33 +787,145 @@
                 'is-initialized'
             );
 
-            viewport.scrollLeft = 0;
 
-            if (!canSlide) {
+            /* BUILD INFINITE LOOP */
 
-                navigation.hidden = true;
+            if (canSlide) {
 
-                dotsContainer.innerHTML = '';
+                const before =
+                    document.createDocumentFragment();
 
-                updateAccessibility();
+                const after =
+                    document.createDocumentFragment();
 
-                return;
+                originals.slice(-clones).forEach(card => {
+
+                    before.appendChild(
+                        cloneCard(card)
+                    );
+
+                });
+
+                originals.slice(0, clones).forEach(card => {
+
+                    after.appendChild(
+                        cloneCard(card)
+                    );
+
+                });
+
+                track.prepend(before);
+
+                track.append(after);
             }
 
-            buildClones();
 
-            calculateDimensions();
+            /* CALCULATE CARD DIMENSIONS */
 
-            currentIndex =
-                cloneCount + previousIndex;
+            step =
+                originals[0].getBoundingClientRect().width +
+                (
+                    parseFloat(
+                        getComputedStyle(track).columnGap
+                    ) || 0
+                );
 
-            setPosition(false);
+            viewport.scrollLeft = 0;
 
-            navigation.hidden = false;
+            position(false);
 
-            buildDots();
+
+            /* SHOW OR HIDE NAVIGATION */
+
+            navigation.hidden = !canSlide;
+
+            if (canSlide) {
+
+                buildDots();
+
+            } else {
+
+                dots.replaceChildren();
+
+                status.textContent = '';
+            }
 
             updateAccessibility();
+
+
+            /* RESTORE SPONSOR LINK FOCUS */
+
+            if (focusedReal >= 0) {
+
+                const shown = cards().slice(
+                    index,
+                    index + (canSlide ? visible : total)
+                );
+
+                const replacement = shown.find(
+                    (card, i) =>
+                        mod(index + i - clones) === focusedReal
+                );
+
+                const link =
+                    replacement?.querySelector('a');
+
+                if (link) {
+
+                    link.focus({
+                        preventScroll: true
+                    });
+
+                } else if (canSlide) {
+
+                    next.focus({
+                        preventScroll: true
+                    });
+                }
+
+
+            /* RESTORE NAVIGATION FOCUS */
+
+            } else if (navFocused) {
+
+                if (canSlide) {
+
+                    const target = focused === prev
+                        ? prev
+                        : dotIndex >= 0
+                            ? dots.children[
+                                Math.min(
+                                    dotIndex,
+                                    dots.children.length - 1
+                                )
+                            ]
+                            : next;
+
+                    target?.focus({
+                        preventScroll: true
+                    });
+
+                } else {
+
+                    const link =
+                        track.querySelector('a');
+
+                    if (link) {
+
+                        link.focus({
+                            preventScroll: true
+                        });
+
+                    } else {
+
+                        slider.tabIndex = -1;
+
+                        slider.focus({
+                            preventScroll: true
+                        });
+                    }
+                }
+            }
         }
 
 
@@ -663,55 +933,66 @@
            19. RESPONSIVE RESIZE HANDLING
         ========================================= */
 
-        function handleResize() {
+        function resize() {
 
-            window.clearTimeout(resizeTimer);
+            clearTimeout(resizeTimer);
 
-            resizeTimer = window.setTimeout(
-                setupSlider,
-                150
-            );
+            resizeTimer = setTimeout(setup, 150);
         }
+
+        window.addEventListener('resize', resize);
 
         if ('ResizeObserver' in window) {
 
-            const observer = new ResizeObserver(
-                handleResize
-            );
+            let lastWidth = viewport.clientWidth;
 
-            observer.observe(viewport);
+            new ResizeObserver(() => {
 
+                if (viewport.clientWidth !== lastWidth) {
+
+                    lastWidth = viewport.clientWidth;
+
+                    resize();
+                }
+
+            }).observe(viewport);
         }
-
-        window.addEventListener(
-            'resize',
-            handleResize
-        );
 
 
         /* =========================================
            20. START SLIDER
         ========================================= */
 
-        setupSlider();
+        setup();
     }
 
 
     /* =========================================
-       21. WAIT FOR DOCUMENT TO LOAD
+       21. INITIALIZE ALL SPONSOR SLIDERS
+    ========================================= */
+
+    function init() {
+
+        document.querySelectorAll(
+            '.tbr-sponsors'
+        ).forEach(initSponsorSlider);
+    }
+
+
+    /* =========================================
+       22. WAIT FOR DOCUMENT TO LOAD
     ========================================= */
 
     if (document.readyState === 'loading') {
 
         document.addEventListener(
             'DOMContentLoaded',
-            initSponsorSliders
+            init
         );
 
     } else {
 
-        initSponsorSliders();
-
+        init();
     }
 
 })();

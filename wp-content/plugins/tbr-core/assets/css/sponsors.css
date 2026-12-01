@@ -1,10 +1,3 @@
-
-/* =========================================
-   TAMPA BAY RUNNERS
-   SPONSORS - FRONTEND STYLES
-========================================= */
-
-
 /* =========================================
    1. CONFIGURATION
 ========================================= */
@@ -12,28 +5,36 @@
 .tbr-sponsors {
     --sponsor-visible: 5;
     --sponsor-gap: 14px;
-    --sponsor-card-height: 100px;
+
+    --sponsor-card-height: 130px;
     --sponsor-card-radius: 14px;
     --sponsor-card-padding: 16px;
 
-    --sponsor-background: #EAF5FC;
+    --sponsor-background: #f4f8fa;
     --sponsor-card-background: #ffffff;
-    --sponsor-dot-color: #d8e3e9;
+    --sponsor-dot-color: #8999a3;
 
     --sponsor-transition: 350ms;
 }
 
 
 /* =========================================
-   2. MAIN SPONSORS SECTION
+   2. MAIN SPONSORS CONTAINER
 ========================================= */
 
 .tbr-sponsors {
+    position: relative;
+
     width: 100%;
     max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
     padding: 25px 75px;
+
+    background: var(--sponsor-background);
+
     box-sizing: border-box;
-    background: var(--wp--preset--color--surface-alt);
 }
 
 .tbr-sponsors *,
@@ -55,79 +56,119 @@
 .tbr-sponsors .tbr-sponsors-title {
     margin: 0 !important;
     padding: 0;
+
     font-weight: 800;
-    line-height: 1.2;
+
     color: var(--wp--preset--color--primary);
 }
 
+
+/* =========================================
+   4. GREEN HEADING UNDERLINE
+========================================= */
+
 .tbr-sponsors .tbr-sponsors-underline {
     display: block;
+
     width: 74px;
     height: 7px;
+
     margin-top: 5px;
+
     background: var(--wp--preset--color--accent);
+
     border-radius: 20px;
 }
 
 
 /* =========================================
-   4. SLIDER WRAPPER
+   5. SLIDER CONTAINER
 ========================================= */
 
-.tbr-sponsors-slider {
+.tbr-sponsors .tbr-sponsors-slider {
     position: relative;
+
     width: 100%;
+    max-width: 100%;
     min-width: 0;
+
     margin: 0;
+    padding: 0;
 }
 
 
 /* =========================================
-   5. SLIDER VIEWPORT
+   6. SLIDER VIEWPORT
 ========================================= */
 
-.tbr-sponsors-viewport {
+.tbr-sponsors .tbr-sponsors-viewport {
+    position: relative;
+
     width: 100%;
+    max-width: 100%;
     min-width: 0;
-    overflow-x: auto;
+
+    margin: 0;
     padding: 8px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
     scrollbar-width: thin;
 }
-
-/* Activated later by JavaScript. */
 
 .tbr-sponsors.is-initialized
 .tbr-sponsors-viewport {
     overflow: hidden;
+
+    scrollbar-width: none;
+}
+
+.tbr-sponsors.is-initialized
+.tbr-sponsors-viewport::-webkit-scrollbar {
+    display: none;
 }
 
 
 /* =========================================
-   6. SLIDER TRACK
+   7. SLIDER TRACK
 ========================================= */
 
-.tbr-sponsors-track {
+.tbr-sponsors .tbr-sponsors-track {
     display: flex;
+
+    flex-direction: row;
     flex-wrap: nowrap;
+
     align-items: stretch;
+    justify-content: flex-start;
+
     gap: var(--sponsor-gap);
+
     width: 100%;
+    min-width: 0;
+
     margin: 0;
     padding: 0;
 }
 
 .tbr-sponsors.is-initialized
 .tbr-sponsors-track {
-    transition: transform
-        var(--sponsor-transition) ease;
+    transition:
+        transform var(--sponsor-transition) ease;
+}
+
+.tbr-sponsors.has-slider
+.tbr-sponsors-track {
+    will-change: transform;
 }
 
 
 /* =========================================
-   7. INDIVIDUAL SPONSOR CARD
+   8. INDIVIDUAL SPONSOR CARD
 ========================================= */
 
-.tbr-sponsor-item {
+.tbr-sponsors .tbr-sponsor-item {
     flex: 0 0 calc(
         (
             100% -
@@ -136,75 +177,78 @@
         ) / var(--sponsor-visible)
     );
 
-    min-width: 0;
-    height: var(--sponsor-card-height);
-    margin: 0;
-    padding: 0;
-
     display: flex;
+
     align-items: center;
     justify-content: center;
 
+    min-width: 0;
+    min-height: 0;
+
+    height: var(--sponsor-card-height);
+
+    margin: 0;
+    padding: 0;
+
     background: var(--sponsor-card-background);
+
     border: 1px solid rgba(16, 35, 49, 0.04);
+
     border-radius: var(--sponsor-card-radius);
 
     box-shadow:
         0 2px 8px rgba(16, 35, 49, 0.07);
 
     overflow: hidden;
-
-    transition:
-        box-shadow 200ms ease,
-        border-color 200ms ease;
-}
-
-.tbr-sponsor-item:hover {
-    border-color: rgba(16, 35, 49, 0.10);
-    box-shadow:
-        0 4px 12px rgba(16, 35, 49, 0.12);
 }
 
 
 /* =========================================
-   8. SPONSOR LINK / IMAGE CONTAINER
+   9. SPONSOR LINK / LOGO WRAPPER
 ========================================= */
 
 .tbr-sponsors .tbr-sponsor-link {
     display: flex;
+
     align-items: center;
     justify-content: center;
 
     width: 100%;
     height: 100%;
+
     min-width: 0;
     min-height: 0;
 
     margin: 0;
     padding: var(--sponsor-card-padding);
 
-    box-sizing: border-box;
-    text-decoration: none;
+    background: transparent;
+
     border: 0;
     border-radius: inherit;
+
+    box-sizing: border-box;
+
+    text-decoration: none;
+}
+
+.tbr-sponsors a.tbr-sponsor-link {
+    cursor: pointer;
 }
 
 .tbr-sponsors a.tbr-sponsor-link:hover {
     text-decoration: none;
 }
 
-.tbr-sponsors a.tbr-sponsor-link:focus-visible {
-    outline: 2px solid var(--wp--preset--color--primary);
-    outline-offset: -4px;
-}
-
 
 /* =========================================
-   9. SPONSOR LOGO
+   10. SPONSOR LOGO
 ========================================= */
 
 .tbr-sponsors .tbr-sponsor-logo {
     display: block;
+
+    flex: 0 1 auto;
 
     width: auto;
     height: auto;
@@ -212,7 +256,6 @@
     max-width: 100%;
     max-height: 100%;
 
-    flex: 0 1 auto;
     min-width: 0;
     min-height: 0;
 
@@ -224,100 +267,85 @@
 
     border: 0;
     border-radius: 0;
+
     box-shadow: none;
 }
 
 
 /* =========================================
-   10. SLIDER NAVIGATION
+   11. NAVIGATION CONTAINER
 ========================================= */
 
-.tbr-sponsors-navigation {
+.tbr-sponsors .tbr-sponsors-navigation {
     display: flex;
+
     align-items: center;
     justify-content: center;
+
     gap: 24px;
-    margin-top: 12px;
-    padding: 0;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 12px auto 0;
+    padding: 0 8px;
 }
 
-/* Keep hidden until JavaScript is ready. */
-
+.tbr-sponsors
 .tbr-sponsors-navigation[hidden] {
-    display: none;
+    display: none !important;
 }
 
 
 /* =========================================
-   11. NAVIGATION ARROWS
+   12. NAVIGATION ARROWS
 ========================================= */
 
-.tbr-sponsors-arrow {
-    appearance: none;
+.tbr-sponsors .tbr-sponsors-arrow {
+    display: flex;
 
-    display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    flex: 0 0 38px;
-    width: 38px;
-    height: 38px;
+    flex: 0 0 44px;
+
+    width: 44px;
+    height: 44px;
+
+    min-width: 44px;
+    min-height: 44px;
 
     margin: 0;
     padding: 0;
 
     background: #ffffff;
+
     color: var(--wp--preset--color--primary);
 
-    border: 1px solid rgba(16, 35, 49, 0.04);
+    border: 1px solid rgba(16, 35, 49, 0.08);
+
     border-radius: 50%;
 
     box-shadow:
-        0 2px 6px rgba(16, 35, 49, 0.08);
+        0 2px 6px rgba(16, 35, 49, 0.06);
+
+    font: inherit;
+    line-height: 1;
+
+    text-decoration: none;
+
+    appearance: none;
 
     cursor: pointer;
 
     transition:
         background-color 200ms ease,
         color 200ms ease,
-        box-shadow 200ms ease;
+        border-color 200ms ease;
 }
 
-.tbr-sponsors-arrow svg {
+.tbr-sponsors .tbr-sponsors-arrow svg {
     display: block;
-    width: 24px;
-    height: 24px;
-    pointer-events: none;
-}
-
-.tbr-sponsors-arrow:hover {
-    background: var(--wp--preset--color--primary);
-    color: #ffffff;
-}
-
-.tbr-sponsors-arrow:focus-visible {
-    outline: 2px solid var(--wp--preset--color--primary);
-    outline-offset: 3px;
-}
-
-
-/* =========================================
-   12. PAGINATION DOTS
-========================================= */
-
-.tbr-sponsors-dots {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-}
-
-.tbr-sponsors-dot {
-    appearance: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
 
     width: 24px;
     height: 24px;
@@ -325,129 +353,150 @@
     margin: 0;
     padding: 0;
 
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+
+    .tbr-sponsors .tbr-sponsors-arrow:hover {
+        background: var(--wp--preset--color--primary);
+
+        color: #ffffff;
+
+        border-color: var(--wp--preset--color--primary);
+    }
+}
+
+
+/* =========================================
+   13. PAGINATION DOTS CONTAINER
+========================================= */
+
+.tbr-sponsors .tbr-sponsors-dots {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 0;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================
+   14. INDIVIDUAL PAGINATION DOT
+========================================= */
+
+.tbr-sponsors .tbr-sponsors-dot {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 28px;
+
+    width: 28px;
+    height: 28px;
+
+    min-width: 28px;
+    min-height: 28px;
+
+    margin: 0;
+    padding: 0;
+
     background: transparent;
+
     border: 0;
     border-radius: 50%;
+
+    box-shadow: none;
+
+    font: inherit;
+    line-height: 1;
+
+    appearance: none;
 
     cursor: pointer;
 }
 
-.tbr-sponsors-dot::before {
-    content: "";
+.tbr-sponsors .tbr-sponsors-dot::before {
+    content: '';
+
     display: block;
 
     width: 12px;
     height: 12px;
 
     background: var(--sponsor-dot-color);
+
     border-radius: 50%;
 
     transition:
         background-color 200ms ease,
-        transform 200ms ease;
+        box-shadow 200ms ease;
 }
 
+
+/* =========================================
+   15. ACTIVE PAGINATION DOT
+========================================= */
+
+.tbr-sponsors
 .tbr-sponsors-dot.is-active::before,
+
+.tbr-sponsors
 .tbr-sponsors-dot[aria-current="true"]::before {
     background: var(--wp--preset--color--accent);
 }
 
-.tbr-sponsors-dot:hover::before {
-    transform: scale(1.15);
-}
+@media (hover: hover) {
 
-.tbr-sponsors-dot:focus-visible {
-    outline: 2px solid var(--wp--preset--color--primary);
-    outline-offset: 2px;
-}
-
-
-/* =========================================
-   13. TABLET
-   3 SPONSORS VISIBLE
-========================================= */
-
-@media screen and (max-width: 1024px) {
-
-    .tbr-sponsors {
-        --sponsor-visible: 3;
-        --sponsor-gap: 14px;
-        --sponsor-card-height: 105px;
-        --sponsor-card-padding: 16px;
+    .tbr-sponsors
+    .tbr-sponsors-dot:not(.is-active):hover::before {
+        background: var(--wp--preset--color--primary);
     }
-
 }
 
 
 /* =========================================
-   14. MOBILE
-   2 SPONSORS VISIBLE
+   16. STATIC SPONSOR LAYOUT
 ========================================= */
 
-@media screen and (max-width: 767px) {
+/* Center sponsor cards when there are not
+   enough sponsors to require a carousel. */
 
-    .tbr-sponsors {
-        --sponsor-visible: 2;
-        --sponsor-gap: 12px;
-        --sponsor-card-height: 95px;
-        --sponsor-card-padding: 14px;
+.tbr-sponsors.is-static
+.tbr-sponsors-track {
+    justify-content: center;
 
-        padding: 20px 0;
-    }
+    transform: none !important;
 
-    .tbr-sponsors-header {
-        margin-bottom: 10px;
-    }
-
-    .tbr-sponsors-underline {
-        width: 60px;
-        height: 5px;
-    }
-
-    .tbr-sponsors-navigation {
-        gap: 12px;
-        margin-top: 10px;
-    }
-
-    .tbr-sponsors-arrow {
-        flex-basis: 44px;
-        width: 44px;
-        height: 44px;
-    }
-
+    will-change: auto;
 }
 
-
-/* =========================================
-   15. SMALL MOBILE
-   1 SPONSOR VISIBLE
-========================================= */
-
-@media screen and (max-width: 380px) {
-
-    .tbr-sponsors {
-        --sponsor-visible: 1;
-        --sponsor-card-height: 110px;
-        --sponsor-card-padding: 20px;
-    }
-
+.tbr-sponsors.is-static
+.tbr-sponsors-navigation {
+    display: none !important;
 }
 
-
-/* =========================================
-   16. REDUCED MOTION ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .tbr-sponsors-track,
-    .tbr-sponsors-arrow,
-    .tbr-sponsors-dot::before,
-    .tbr-sponsor-item {
-        transition: none !important;
-    }
-
+.tbr-sponsors.is-static
+.tbr-sponsors-viewport {
+    cursor: default;
 }
+
+.tbr-sponsors.is-static
+a.tbr-sponsor-link {
+    cursor: pointer;
+}
+
 
 /* =========================================
    17. WORDPRESS FORMATTING RESET
@@ -463,95 +512,287 @@
 }
 
 
-
 /* =========================================
-   18. INITIALIZED JAVASCRIPT SLIDER
+   18. DRAG AND SWIPE INTERACTION
 ========================================= */
 
-.tbr-sponsors.is-initialized
+.tbr-sponsors.has-slider
 .tbr-sponsors-viewport {
-    overflow: hidden;
-    scrollbar-width: none;
+    cursor: grab;
+
+    /* Allow vertical page scrolling and
+       pinch zoom during touch interaction. */
+
+    touch-action: pan-y pinch-zoom;
 }
 
-.tbr-sponsors.is-initialized
-.tbr-sponsors-viewport::-webkit-scrollbar {
-    display: none;
+
+/* =========================================
+   19. SPONSOR CARD CURSORS
+========================================= */
+
+.tbr-sponsors.has-slider
+.tbr-sponsor-item,
+
+.tbr-sponsors.has-slider
+.tbr-sponsor-link,
+
+.tbr-sponsors.has-slider
+.tbr-sponsor-logo {
+    cursor: grab;
 }
+
+
+/* =========================================
+   20. ACTIVE DRAGGING STATE
+========================================= */
+
+.tbr-sponsors.is-dragging
+.tbr-sponsors-viewport,
+
+.tbr-sponsors.is-dragging
+.tbr-sponsor-item,
+
+.tbr-sponsors.is-dragging
+.tbr-sponsor-link,
+
+.tbr-sponsors.is-dragging
+.tbr-sponsor-logo {
+    cursor: grabbing;
+}
+
+.tbr-sponsors.is-dragging
+.tbr-sponsors-track {
+    transition: none !important;
+}
+
+
+/* =========================================
+   21. PREVENT UNWANTED SELECTION
+========================================= */
 
 .tbr-sponsors.has-slider
 .tbr-sponsors-track {
-    justify-content: flex-start;
-    will-change: transform;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.tbr-sponsors.has-slider
+.tbr-sponsor-logo {
+    -webkit-user-drag: none;
+
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 
 /* =========================================
-   19. STATIC SPONSOR LAYOUT
+   22. DISABLE HOVER EFFECTS WHILE DRAGGING
 ========================================= */
 
-/* Center the cards when there are not enough
-   sponsors to require a slider. */
+.tbr-sponsors.is-dragging
+.tbr-sponsor-item:hover {
+    border-color: rgba(16, 35, 49, 0.04);
 
-.tbr-sponsors.is-static
-.tbr-sponsors-track {
-    justify-content: center;
-    transform: none;
-}
-
-.tbr-sponsors.is-static
-.tbr-sponsors-navigation {
-    display: none;
+    box-shadow:
+        0 2px 8px rgba(16, 35, 49, 0.07);
 }
 
 
 /* =========================================
-   20. NAVIGATION ALIGNMENT
+   23. KEYBOARD FOCUS INDICATORS
 ========================================= */
 
-.tbr-sponsors .tbr-sponsors-navigation {
-    width: 100%;
-    justify-content: center;
-    align-items: center;
-    margin: 12px auto 0;
+.tbr-sponsors a.tbr-sponsor-link:focus-visible {
+    outline: 3px solid var(--wp--preset--color--primary);
+
+    outline-offset: -4px;
 }
 
-.tbr-sponsors .tbr-sponsors-navigation[hidden] {
-    display: none;
+.tbr-sponsors .tbr-sponsors-arrow:focus-visible,
+
+.tbr-sponsors .tbr-sponsors-dot:focus-visible {
+    outline: 3px solid var(--wp--preset--color--primary);
+
+    outline-offset: 3px;
+}
+
+.tbr-sponsors:focus-visible {
+    outline: 3px solid var(--wp--preset--color--primary);
+
+    outline-offset: 3px;
 }
 
 
 /* =========================================
-   21. SLIDER CONTAINMENT
+   24. SCREEN READER ONLY CONTENT
 ========================================= */
 
-.tbr-sponsors {
-    min-width: 0;
-}
+.tbr-sponsors .tbr-sponsors-status {
+    position: absolute !important;
 
-.tbr-sponsors .tbr-sponsors-slider {
-    max-width: 100%;
-    min-width: 0;
-}
+    width: 1px;
+    height: 1px;
 
-.tbr-sponsors .tbr-sponsors-viewport {
-    max-width: 100%;
-    min-width: 0;
+    margin: -1px;
+    padding: 0;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
 }
 
 
 /* =========================================
-   22. NAVIGATION BUTTON RESET
+   25. TABLET
+   1024px AND BELOW
 ========================================= */
 
-.tbr-sponsors .tbr-sponsors-arrow,
-.tbr-sponsors .tbr-sponsors-dot {
-    font: inherit;
-    line-height: 1;
-    text-decoration: none;
-    box-sizing: border-box;
+@media (max-width: 1024px) {
+
+    .tbr-sponsors {
+        --sponsor-visible: 3;
+        --sponsor-gap: 14px;
+
+        --sponsor-card-height: 105px;
+        --sponsor-card-padding: 16px;
+    }
+
+    .tbr-sponsors .tbr-sponsors-navigation {
+        gap: 18px;
+    }
 }
 
-.tbr-sponsors .tbr-sponsors-arrow {
-    flex-shrink: 0;
+
+/* =========================================
+   26. MOBILE
+   767px AND BELOW
+========================================= */
+
+@media (max-width: 767px) {
+
+    .tbr-sponsors {
+        --sponsor-visible: 2;
+        --sponsor-gap: 12px;
+
+        --sponsor-card-height: 95px;
+        --sponsor-card-padding: 14px;
+
+        padding: 20px 0;
+    }
+
+    .tbr-sponsors .tbr-sponsors-header {
+        margin-bottom: 10px;
+    }
+
+    .tbr-sponsors .tbr-sponsors-title {
+        font-size: 28px;
+    }
+
+    .tbr-sponsors .tbr-sponsors-underline {
+        width: 60px;
+        height: 6px;
+    }
+
+    .tbr-sponsors .tbr-sponsors-navigation {
+        gap: 12px;
+
+        margin-top: 10px;
+    }
+}
+
+
+/* =========================================
+   27. SMALL MOBILE
+   380px AND BELOW
+========================================= */
+
+@media (max-width: 380px) {
+
+    .tbr-sponsors {
+        --sponsor-visible: 1;
+        --sponsor-gap: 12px;
+
+        --sponsor-card-height: 110px;
+        --sponsor-card-padding: 20px;
+    }
+
+    .tbr-sponsors .tbr-sponsors-title {
+        font-size: 26px;
+    }
+
+    .tbr-sponsors .tbr-sponsors-navigation {
+        gap: 8px;
+    }
+
+    .tbr-sponsors .tbr-sponsors-dots {
+        flex: 1 1 auto;
+
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================
+   28. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tbr-sponsors *,
+    .tbr-sponsors *::before,
+    .tbr-sponsors *::after {
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================
+   29. WINDOWS HIGH CONTRAST MODE
+========================================= */
+
+@media (forced-colors: active) {
+
+    .tbr-sponsors .tbr-sponsor-item {
+        border: 1px solid CanvasText;
+    }
+
+    .tbr-sponsors .tbr-sponsors-arrow {
+        border: 1px solid ButtonText;
+
+        color: ButtonText;
+
+        background: ButtonFace;
+    }
+
+    .tbr-sponsors .tbr-sponsors-dot::before {
+        background: Canvas;
+
+        border: 1px solid CanvasText;
+    }
+
+    .tbr-sponsors
+    .tbr-sponsors-dot.is-active::before,
+
+    .tbr-sponsors
+    .tbr-sponsors-dot[aria-current="true"]::before {
+        background: Highlight;
+
+        border: 1px solid Highlight;
+    }
+
+    .tbr-sponsors a:focus-visible,
+
+    .tbr-sponsors button:focus-visible {
+        outline: 3px solid Highlight;
+    }
 }

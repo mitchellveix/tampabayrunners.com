@@ -659,7 +659,6 @@ a.tbr-sponsor-link {
         --sponsor-visible: 3;
         --sponsor-gap: 14px;
 
-        --sponsor-card-height: 105px;
         --sponsor-card-padding: 16px;
     }
 
@@ -680,10 +679,10 @@ a.tbr-sponsor-link {
         --sponsor-visible: 2;
         --sponsor-gap: 12px;
 
-        --sponsor-card-height: 95px;
         --sponsor-card-padding: 14px;
 
-        padding: 20px 0;
+        padding-left: 25px !important;
+        padding-right: 25px !important;
     }
 
     .tbr-sponsors .tbr-sponsors-header {
@@ -718,7 +717,6 @@ a.tbr-sponsor-link {
         --sponsor-visible: 1;
         --sponsor-gap: 12px;
 
-        --sponsor-card-height: 110px;
         --sponsor-card-padding: 20px;
     }
 

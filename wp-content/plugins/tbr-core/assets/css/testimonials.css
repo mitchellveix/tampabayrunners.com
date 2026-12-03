@@ -1,0 +1,1032 @@
+
+/* =========================================
+   TBR TESTIMONIALS
+========================================= */
+
+.tbr-testimonials {
+    --tbr-testimonial-navy: #0d2939;
+    --tbr-testimonial-lime: #c6ef00;
+    --tbr-testimonial-blue: #a4cce2;
+    --tbr-testimonial-white: #ffffff;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+    align-items: stretch;
+    gap: 0;
+
+    width: 100%;
+    max-width: 100%;
+    min-height: 260px;
+
+    padding: 0;
+    overflow: hidden;
+    isolation: isolate;
+
+    border: 0;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        120deg,
+        #12384d 0%,
+        var(--tbr-testimonial-navy) 70%
+    );
+
+    color: var(--tbr-testimonial-white);
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   RESET INHERITED THEME STYLES
+========================================= */
+
+.tbr-testimonials *,
+.tbr-testimonials *::before,
+.tbr-testimonials *::after {
+    box-sizing: border-box;
+}
+
+.tbr-testimonials > *,
+.tbr-testimonials-content > *,
+.tbr-testimonials-body > *,
+.tbr-testimonial-slide > *,
+.tbr-testimonial-quote > *,
+.tbr-testimonial-author > * {
+    margin-block-start: 0;
+    margin-block-end: 0;
+}
+
+.tbr-testimonials [hidden] {
+    display: none !important;
+}
+
+.tbr-testimonials img {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   STATIC IMAGE
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-image {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 260px;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: var(--tbr-testimonial-lime);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        83% 100%,
+        0 100%
+    );
+}
+
+.tbr-testimonials .tbr-testimonials-image img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: cover;
+    object-position: center center;
+
+    clip-path: polygon(
+        0 0,
+        calc(100% - 10px) 0,
+        calc(83% - 10px) 100%,
+        0 100%
+    );
+}
+
+
+/* =========================================
+   CONTENT AREA
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 0;
+    margin: 0;
+    padding: 28px 35px 24px 15px;
+
+    background: transparent;
+    text-align: left;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-heading {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0 0 20px !important;
+    padding: 0 0 13px !important;
+
+    color: var(--tbr-testimonial-white) !important;
+
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+
+    text-align: left;
+    text-transform: none;
+    text-decoration: none;
+    text-shadow: none;
+
+    border: 0;
+    background: transparent;
+}
+
+.tbr-testimonials .tbr-testimonials-heading::before {
+    content: none;
+}
+
+.tbr-testimonials .tbr-testimonials-heading::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    display: block;
+
+    width: 75px;
+    height: 6px;
+
+    border-radius: 10px;
+    background: var(--tbr-testimonial-lime);
+}
+
+
+/* =========================================
+   QUOTE BODY
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-body {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: start;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================
+   LARGE QUOTATION MARK
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-quote-icon {
+    position: relative;
+    top: -5px;
+
+    display: block;
+
+    width: 42px;
+    height: 50px;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--tbr-testimonial-lime);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 90px;
+    font-weight: 900;
+    font-style: normal;
+    line-height: 1;
+
+    text-align: left;
+    text-shadow: none;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   CAROUSEL SLIDES
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-slides {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+.tbr-testimonials .tbr-testimonial-slide {
+    position: relative;
+
+    display: none !important;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+.tbr-testimonials .tbr-testimonial-slide.is-active:not([hidden]) {
+    display: block !important;
+
+    opacity: 1;
+    visibility: visible;
+
+    animation: tbr-testimonial-fade 0.3s ease;
+}
+
+@keyframes tbr-testimonial-fade {
+
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   TESTIMONIAL QUOTE
+========================================= */
+
+.tbr-testimonials .tbr-testimonial-quote {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+
+    color: var(--tbr-testimonial-white);
+    text-align: left;
+}
+
+.tbr-testimonials .tbr-testimonial-quote::before,
+.tbr-testimonials .tbr-testimonial-quote::after {
+    content: none !important;
+}
+
+
+/* =========================================
+   TESTIMONIAL TEXT
+========================================= */
+
+.tbr-testimonials .tbr-testimonial-text {
+    display: block;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+
+    color: var(--tbr-testimonial-white) !important;
+
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.5;
+    letter-spacing: normal;
+
+    text-align: left;
+    text-transform: none;
+    text-decoration: none;
+    text-shadow: none;
+
+    overflow-wrap: anywhere;
+
+    border: 0;
+    background: transparent;
+}
+
+
+/* =========================================
+   RUNNER INFORMATION
+========================================= */
+
+.tbr-testimonials .tbr-testimonial-author {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+
+    gap: 4px;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0;
+    background: transparent;
+
+    text-align: left;
+}
+
+
+/* RUNNER NAME */
+
+.tbr-testimonials .tbr-testimonial-name {
+    display: block;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--tbr-testimonial-white) !important;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.4;
+
+    text-transform: none;
+    overflow-wrap: anywhere;
+}
+
+
+/* RUNNER DETAILS */
+
+.tbr-testimonials .tbr-testimonial-details {
+    display: block;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--tbr-testimonial-blue) !important;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.4;
+
+    text-transform: none;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   CAROUSEL NAVIGATION
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-controls {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: auto minmax(0, max-content) auto;
+    grid-template-rows: auto auto;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    column-gap: 10px;
+    row-gap: 4px;
+
+    margin: 20px 0 0 !important;
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+}
+
+
+/* =========================================
+   WORDPRESS PARAGRAPH FIX
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-controls > p {
+    display: contents !important;
+}
+
+.tbr-testimonials .tbr-testimonials-controls > p:empty {
+    display: none !important;
+}
+
+.tbr-testimonials .tbr-testimonials-controls > br,
+.tbr-testimonials .tbr-testimonials-controls > p > br {
+    display: none !important;
+}
+
+
+/* =========================================
+   PREVIOUS ARROW POSITION
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-prev {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+
+/* =========================================
+   PAGINATION DOTS POSITION
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-dots {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+
+/* =========================================
+   NEXT ARROW POSITION
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-next {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+
+/* =========================================
+   PLAY / PAUSE BUTTON POSITION
+========================================= */
+
+.tbr-testimonials button.tbr-testimonials-pause {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    justify-self: center;
+    align-self: center;
+}
+
+
+/* =========================================
+   RESET BUTTON STYLES
+========================================= */
+
+.tbr-testimonials button.tbr-testimonials-arrow,
+.tbr-testimonials button.tbr-testimonials-dot,
+.tbr-testimonials button.tbr-testimonials-pause {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    flex: 0 0 auto;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 50%;
+
+    box-shadow: none !important;
+    background-image: none !important;
+
+    font-family: inherit;
+    line-height: 1;
+    letter-spacing: normal;
+
+    text-decoration: none;
+    text-transform: none;
+    text-shadow: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.tbr-testimonials button.tbr-testimonials-arrow::before,
+.tbr-testimonials button.tbr-testimonials-arrow::after,
+.tbr-testimonials button.tbr-testimonials-pause::before,
+.tbr-testimonials button.tbr-testimonials-pause::after,
+.tbr-testimonials button.tbr-testimonials-dot::after {
+    content: none !important;
+}
+
+
+/* =========================================
+   PREVIOUS AND NEXT ARROWS
+========================================= */
+
+.tbr-testimonials button.tbr-testimonials-arrow {
+    width: 34px !important;
+    height: 34px !important;
+
+    background-color: var(--tbr-testimonial-white) !important;
+    color: var(--tbr-testimonial-navy) !important;
+}
+
+.tbr-testimonials button.tbr-testimonials-arrow svg {
+    display: block;
+
+    width: 17px !important;
+    height: 17px !important;
+
+    margin: 0;
+    padding: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    pointer-events: none;
+}
+
+.tbr-testimonials button.tbr-testimonials-arrow svg path {
+    fill: none;
+    stroke: currentColor;
+}
+
+.tbr-testimonials button.tbr-testimonials-arrow:hover {
+    background-color: var(--tbr-testimonial-lime) !important;
+    color: var(--tbr-testimonial-navy) !important;
+}
+
+
+/* =========================================
+   PAGINATION DOTS
+========================================= */
+
+.tbr-testimonials .tbr-testimonials-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    min-width: 0;
+
+    gap: 0;
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+}
+
+.tbr-testimonials button.tbr-testimonials-dot {
+    width: 24px !important;
+    height: 28px !important;
+
+    background-color: transparent !important;
+}
+
+.tbr-testimonials button.tbr-testimonials-dot::before {
+    content: "" !important;
+
+    position: static;
+
+    display: block;
+
+    width: 10px;
+    height: 10px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    background-color: var(--tbr-testimonial-blue);
+
+    opacity: 1;
+    transform: none;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.tbr-testimonials button.tbr-testimonials-dot:hover::before {
+    background-color: var(--tbr-testimonial-lime);
+}
+
+.tbr-testimonials button.tbr-testimonials-dot.is-active::before {
+    background-color: var(--tbr-testimonial-lime);
+    transform: scale(1.2);
+}
+
+
+/* =========================================
+   OPTIONAL AUTOPLAY BUTTON
+========================================= */
+
+.tbr-testimonials button.tbr-testimonials-pause {
+    width: 30px !important;
+    height: 30px !important;
+
+    background-color: transparent !important;
+    color: var(--tbr-testimonial-white) !important;
+
+    font-size: 13px;
+}
+
+.tbr-testimonials button.tbr-testimonials-pause:hover {
+    color: var(--tbr-testimonial-lime) !important;
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.tbr-testimonials button:focus-visible {
+    outline: 2px solid var(--tbr-testimonial-lime) !important;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   NO IMAGE FALLBACK
+========================================= */
+
+.tbr-testimonials.tbr-testimonials-no-image {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.tbr-testimonials.tbr-testimonials-no-image
+.tbr-testimonials-content {
+    padding: 30px 35px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .tbr-testimonials {
+        grid-template-columns:
+            minmax(0, 40%)
+            minmax(0, 60%);
+
+        min-height: 260px;
+    }
+
+    .tbr-testimonials .tbr-testimonials-content {
+        padding: 25px 25px 22px 10px;
+    }
+
+    .tbr-testimonials .tbr-testimonials-heading {
+        font-size: 26px;
+    }
+
+    .tbr-testimonials .tbr-testimonials-body {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .tbr-testimonials .tbr-testimonials-quote-icon {
+        width: 34px;
+        height: 42px;
+        font-size: 76px;
+    }
+
+    .tbr-testimonials .tbr-testimonial-text {
+        font-size: 18px;
+    }
+
+    .tbr-testimonials.tbr-testimonials-no-image {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+    .testimonials-main {
+        padding-left: 25px !important;
+        padding-right: 25px !important;
+    }
+
+    .tbr-testimonials {
+        grid-template-columns: minmax(0, 1fr);
+
+        min-height: 0;
+
+        border-radius: 16px;
+    }
+
+
+    /* STATIC IMAGE */
+
+    .tbr-testimonials .tbr-testimonials-image {
+        width: 100%;
+        height: clamp(190px, 48vw, 280px);
+        min-height: 0;
+
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 88%,
+            0 100%
+        );
+    }
+
+    .tbr-testimonials .tbr-testimonials-image img {
+        object-position: center 40%;
+
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% calc(88% - 8px),
+            0 calc(100% - 8px)
+        );
+    }
+
+
+    /* CONTENT */
+
+    .tbr-testimonials .tbr-testimonials-content {
+        padding: 12px 24px 26px;
+    }
+
+
+    /* HEADING */
+
+    .tbr-testimonials .tbr-testimonials-heading {
+        margin-bottom: 20px !important;
+
+        font-size: 27px;
+        line-height: 1.2;
+    }
+
+    .tbr-testimonials .tbr-testimonials-heading::after {
+        width: 65px;
+        height: 5px;
+    }
+
+
+    /* QUOTE */
+
+    .tbr-testimonials .tbr-testimonials-body {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .tbr-testimonials .tbr-testimonials-quote-icon {
+        top: -3px;
+
+        width: 28px;
+        height: 38px;
+
+        font-size: 64px;
+    }
+
+    .tbr-testimonials .tbr-testimonial-text {
+        font-size: 18px;
+        line-height: 1.5;
+    }
+
+
+    /* RUNNER INFORMATION */
+
+    .tbr-testimonials .tbr-testimonial-name {
+        font-size: 14px;
+    }
+
+    .tbr-testimonials .tbr-testimonial-details {
+        font-size: 13px;
+    }
+
+
+    /* NAVIGATION */
+
+    .tbr-testimonials .tbr-testimonials-controls {
+        margin-top: 22px !important;
+        column-gap: 8px;
+        row-gap: 4px;
+    }
+
+    .tbr-testimonials button.tbr-testimonials-arrow {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .tbr-testimonials button.tbr-testimonials-dot {
+        width: 26px !important;
+        height: 32px !important;
+    }
+
+
+    /* NO IMAGE */
+
+    .tbr-testimonials.tbr-testimonials-no-image
+    .tbr-testimonials-content {
+        padding: 26px 24px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .tbr-testimonials .tbr-testimonials-content {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .tbr-testimonials .tbr-testimonials-heading {
+        font-size: 24px;
+    }
+
+    .tbr-testimonials .tbr-testimonials-body {
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .tbr-testimonials .tbr-testimonials-quote-icon {
+        width: 24px;
+        font-size: 56px;
+    }
+
+    .tbr-testimonials .tbr-testimonial-text {
+        font-size: 16px;
+    }
+
+    .tbr-testimonials .tbr-testimonials-controls {
+        column-gap: 6px;
+        row-gap: 4px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tbr-testimonials *,
+    .tbr-testimonials *::before,
+    .tbr-testimonials *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+/* =========================================
+   WORDPRESS SHORTCODE LAYOUT FIX
+========================================= */
+
+/* Hide unwanted paragraphs inserted by WordPress */
+
+.tbr-testimonials > p,
+.tbr-testimonials-content > p,
+.tbr-testimonials-body > p,
+.tbr-testimonials-slides > p,
+.tbr-testimonial-slide > p {
+    display: none !important;
+}
+
+
+/* Explicitly position the quotation mark */
+
+.tbr-testimonials .tbr-testimonials-quote-icon {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+
+/* Explicitly position the testimonial content */
+
+.tbr-testimonials .tbr-testimonials-slides {
+    grid-column: 2;
+    grid-row: 1;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* Prevent unnecessary word breaking */
+
+.tbr-testimonials .tbr-testimonial-text {
+    word-break: normal;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+
+/* Explicitly position the desktop columns */
+
+@media screen and (min-width: 768px) {
+
+    .tbr-testimonials .tbr-testimonials-image {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .tbr-testimonials .tbr-testimonials-content {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .tbr-testimonials.tbr-testimonials-no-image
+    .tbr-testimonials-content {
+        grid-column: 1;
+    }
+
+}
+
+
+/* Explicitly position the mobile rows */
+
+@media screen and (max-width: 767px) {
+
+    .tbr-testimonials .tbr-testimonials-image {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .tbr-testimonials .tbr-testimonials-content {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .tbr-testimonials.tbr-testimonials-no-image
+    .tbr-testimonials-content {
+        grid-row: 1;
+    }
+
+}

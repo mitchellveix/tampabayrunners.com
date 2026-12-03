@@ -7,3 +7,5 @@
  */
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/sponsors.php';
+
+require_once plugin_dir_path( __FILE__ ) . 'includes/testimonials.php';

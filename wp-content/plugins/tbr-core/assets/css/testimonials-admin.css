@@ -1,0 +1,153 @@
+
+/* =========================================
+   TBR TESTIMONIALS - ADMIN STYLES
+========================================= */
+
+
+/* =========================================
+   GENERAL TABLE STYLING
+========================================= */
+
+.edit-php.post-type-tbr_testimonial .wp-list-table th,
+.edit-php.post-type-tbr_testimonial .wp-list-table td {
+    vertical-align: top;
+}
+
+.edit-php.post-type-tbr_testimonial .wp-list-table td {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+
+/* =========================================
+   RUNNER NAME COLUMN
+========================================= */
+
+.edit-php.post-type-tbr_testimonial .column-title {
+    width: 20%;
+}
+
+.edit-php.post-type-tbr_testimonial .column-title .row-title {
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   QUOTE COLUMN
+========================================= */
+
+.edit-php.post-type-tbr_testimonial .column-testimonial_quote {
+    width: 35%;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.edit-php.post-type-tbr_testimonial td.column-testimonial_quote {
+    color: #50575e;
+}
+
+
+/* =========================================
+   RUNNER DETAILS COLUMN
+========================================= */
+
+.edit-php.post-type-tbr_testimonial .column-testimonial_details {
+    width: 20%;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.edit-php.post-type-tbr_testimonial td.column-testimonial_details {
+    color: #50575e;
+}
+
+
+/* =========================================
+   DISPLAY ORDER COLUMN
+========================================= */
+
+.edit-php.post-type-tbr_testimonial .column-testimonial_order {
+    width: 110px;
+    text-align: center;
+}
+
+.edit-php.post-type-tbr_testimonial td.column-testimonial_order {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   DATE COLUMN
+========================================= */
+
+.edit-php.post-type-tbr_testimonial .column-date {
+    width: 125px;
+}
+
+
+/* =========================================
+   ROW ACTIONS
+========================================= */
+
+.edit-php.post-type-tbr_testimonial .row-actions {
+    padding-top: 5px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   TABLET ADMIN LAYOUT
+========================================= */
+
+@media screen and (min-width: 783px) and (max-width: 1200px) {
+
+    .edit-php.post-type-tbr_testimonial .column-title {
+        width: 22%;
+    }
+
+    .edit-php.post-type-tbr_testimonial .column-testimonial_quote {
+        width: 30%;
+    }
+
+    .edit-php.post-type-tbr_testimonial .column-testimonial_details {
+        width: 18%;
+    }
+
+    .edit-php.post-type-tbr_testimonial .column-testimonial_order {
+        width: 90px;
+    }
+
+    .edit-php.post-type-tbr_testimonial .column-date {
+        width: 100px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE ADMIN LAYOUT
+========================================= */
+
+@media screen and (max-width: 782px) {
+
+    .edit-php.post-type-tbr_testimonial .column-title,
+    .edit-php.post-type-tbr_testimonial .column-testimonial_quote,
+    .edit-php.post-type-tbr_testimonial .column-testimonial_details,
+    .edit-php.post-type-tbr_testimonial .column-testimonial_order,
+    .edit-php.post-type-tbr_testimonial .column-date {
+        width: auto;
+    }
+
+    .edit-php.post-type-tbr_testimonial .column-testimonial_order {
+        text-align: left;
+    }
+
+    .edit-php.post-type-tbr_testimonial .wp-list-table td {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+}

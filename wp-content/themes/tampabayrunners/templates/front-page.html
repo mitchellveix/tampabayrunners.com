@@ -16,7 +16,7 @@
 
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons"><!-- wp:button {"style":{"color":{"gradient":"linear-gradient(180deg,rgb(8,123,221) 0%,rgb(7,89,162) 100%)"},"spacing":{"padding":{"top":"7px","bottom":"7px"}},"border":{"radius":{"topLeft":"5px","topRight":"5px","bottomLeft":"5px","bottomRight":"5px"}}}} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-background wp-element-button" href="/" style="border-top-left-radius:5px;border-top-right-radius:5px;border-bottom-left-radius:5px;border-bottom-right-radius:5px;background:linear-gradient(180deg,rgb(8,123,221) 0%,rgb(7,89,162) 100%);padding-top:7px;padding-bottom:7px">Join the Club</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link has-background wp-element-button" href="https://www.strava.com/clubs/tampabayrunners" style="border-top-left-radius:5px;border-top-right-radius:5px;border-bottom-left-radius:5px;border-bottom-right-radius:5px;background:linear-gradient(180deg,rgb(8,123,221) 0%,rgb(7,89,162) 100%);padding-top:7px;padding-bottom:7px" target="_blank" rel="noopener">Join the Club</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div></div>
@@ -278,13 +278,15 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph -->
-<p>sponsors</p>
-<!-- /wp:paragraph -->
+<!-- wp:shortcode -->
+[tbr_sponsors]
+<!-- /wp:shortcode -->
 
-<!-- wp:paragraph -->
-<p>testimonials</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"testimonials-main","style":{"spacing":{"padding":{"top":"25px","bottom":"25px","left":"75px","right":"75px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group testimonials-main" style="padding-top:25px;padding-right:75px;padding-bottom:25px;padding-left:75px"><!-- wp:shortcode -->
+[tbr_testimonials image="/wp-content/uploads/2026/12/testimonials.jpg" heading="What Our Runners Say"]
+<!-- /wp:shortcode --></div>
+<!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"categories":[],"patternName":"core/block/301","name":"Banner"},"className":"tbr-banner","style":{"spacing":{"padding":{"top":"25px","bottom":"25px","left":"75px","right":"75px"}}},"layout":{"type":"default"}} -->
 <div class="wp-block-group tbr-banner" style="padding-top:25px;padding-right:75px;padding-bottom:25px;padding-left:75px"><!-- wp:group {"className":"tbr-banner-content","layout":{"type":"default"}} -->

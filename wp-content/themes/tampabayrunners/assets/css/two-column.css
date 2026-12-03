@@ -240,10 +240,6 @@
   text-decoration: none;
 }
 
-.tbr-event-content a:hover,
-.tbr-event-content a:focus-visible {
-  text-decoration: underline;
-}
 
 /* =========================================
    STRAWBERRY RACE DISTANCE LABEL

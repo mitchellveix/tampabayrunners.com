@@ -1,0 +1,22 @@
+.social-banner-main {
+    .icons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 650px) {
+    .social-banner-main {
+        padding-left: 25px !important;
+        padding-right: 25px !important;
+
+        .icons {
+            .wp-block-column {
+                flex-basis: 40px !important;
+            }
+        }
+
+        .wp-container-core-columns-is-layout-663a4766 {
+            gap: 0 20px !important;
+        }
+    }
+}

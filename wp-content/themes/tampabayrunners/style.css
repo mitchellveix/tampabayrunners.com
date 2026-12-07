@@ -34,3 +34,29 @@ Text Domain: tampabayrunners
     }
 }
 
+.form-content-main {
+    input, textarea {
+        background-color: var(--wp--preset--color--surface);
+        border-radius: 5px !important;
+        border-color: #b2c5d1;
+    }
+
+    .forminator-button-submit {
+        background-color: var(--wp--preset--color--secondary);
+        border-radius: 5px !important;
+        color: #fff;
+    }
+
+    a {
+        text-decoration: none !important;
+        color: var(--wp--preset--color--secondary);
+        font-weight: 700;
+    }
+}
+
+@media (max-width: 650px) {
+    .form-content-main {
+        padding-left: 25px !important;
+        padding-right: 25px !important;
+    }
+}

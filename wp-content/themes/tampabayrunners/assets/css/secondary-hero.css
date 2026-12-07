@@ -1,0 +1,310 @@
+/* ========================================
+   SECONDARY HERO - GLOBAL VARIABLES
+======================================== */
+
+.tbr-secondary-hero {
+    --hero-navy: #0b2533;
+    --hero-lime: #c6f500;
+}
+
+
+/* ========================================
+   SECONDARY HERO - MAIN CONTAINER
+======================================== */
+
+.tbr-secondary-hero.wp-block-cover {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-height: 280px !important;
+
+    padding: 0 !important;
+    margin: 0;
+    overflow: hidden;
+
+    background-color: var(--hero-navy);
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   BACKGROUND IMAGE
+======================================== */
+
+.tbr-secondary-hero .wp-block-cover__image-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+
+    z-index: 0;
+}
+
+
+/* DISABLE DEFAULT WORDPRESS OVERLAY */
+
+.tbr-secondary-hero .wp-block-cover__background {
+    opacity: 0 !important;
+}
+
+
+/* ========================================
+   DARK GRADIENT OVERLAY
+======================================== */
+
+.tbr-secondary-hero.wp-block-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        #0b2533 0%,
+        rgba(11, 37, 51, 0.98) 20%,
+        rgba(11, 37, 51, 0.90) 35%,
+        rgba(11, 37, 51, 0.45) 50%,
+        rgba(11, 37, 51, 0) 70%
+    );
+}
+
+
+/* ========================================
+   ANGLED GREEN ACCENT
+======================================== */
+
+.tbr-secondary-hero.wp-block-cover::after {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 90px;
+
+    z-index: 2;
+    pointer-events: none;
+
+    background-color: var(--hero-lime);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        0 100%
+    );
+}
+
+
+/* ========================================
+   INNER CONTENT CONTAINER
+======================================== */
+
+.tbr-secondary-hero .wp-block-cover__inner-container {
+    position: relative;
+    width: 100%;
+    max-width: none !important;
+    margin: 0 !important;
+    z-index: 3;
+}
+
+
+/* CONTENT GROUP */
+
+.tbr-secondary-hero .tbr-secondary-hero-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 600px !important;
+
+    margin: 0 !important;
+    padding: 35px 25px 35px 110px !important;
+
+    box-sizing: border-box;
+    text-align: left;
+}
+
+
+/* ========================================
+   HERO HEADING
+======================================== */
+
+.tbr-secondary-hero .tbr-secondary-hero-title {
+    position: relative;
+
+    color: #ffffff !important;
+
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.1;
+    letter-spacing: -1px;
+
+    margin: 0 0 16px !important;
+    padding: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* GREEN UNDERLINE */
+
+.tbr-secondary-hero .tbr-secondary-hero-title::after {
+    content: "";
+    display: block;
+
+    width: 90px;
+    height: 10px;
+
+    margin-top: 14px;
+
+    background-color: var(--hero-lime);
+    border-radius: 20px;
+}
+
+
+/* ========================================
+   HERO DESCRIPTION
+======================================== */
+
+.tbr-secondary-hero .tbr-secondary-hero-description {
+    color: #ffffff !important;
+
+    font-size: clamp(16px, 1.6vw, 20px);
+    font-weight: 400;
+    line-height: 1.45;
+
+    max-width: 450px;
+
+    margin: 0 !important;
+    padding: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   TABLET - 1024PX AND BELOW
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .tbr-secondary-hero.wp-block-cover {
+        min-height: 250px !important;
+    }
+
+    .tbr-secondary-hero.wp-block-cover::after {
+        width: 65px;
+    }
+
+    .tbr-secondary-hero .tbr-secondary-hero-content {
+        max-width: 520px !important;
+        padding: 30px 25px 30px 85px !important;
+    }
+
+    .tbr-secondary-hero .tbr-secondary-hero-title {
+        font-size: 48px;
+    }
+
+    .tbr-secondary-hero .tbr-secondary-hero-title::after {
+        width: 75px;
+        height: 8px;
+    }
+
+    .tbr-secondary-hero .tbr-secondary-hero-description {
+        font-size: 18px;
+    }
+
+    .tbr-secondary-hero.wp-block-cover::before {
+        background: linear-gradient(
+            90deg,
+            #0b2533 0%,
+            rgba(11, 37, 51, 0.95) 25%,
+            rgba(11, 37, 51, 0.75) 45%,
+            rgba(11, 37, 51, 0) 85%
+        );
+    }
+}
+
+
+/* ========================================
+   MOBILE - 767PX AND BELOW
+======================================== */
+
+@media (max-width: 767px) {
+
+    .tbr-secondary-hero.wp-block-cover {
+        min-height: 240px !important;
+    }
+
+    .tbr-secondary-hero.wp-block-cover::after {
+        width: 30px;
+    }
+
+    .tbr-secondary-hero .tbr-secondary-hero-content {
+        max-width: 100% !important;
+        padding: 35px 25px 35px 45px !important;
+    }
+
+    .tbr-secondary-hero .tbr-secondary-hero-title {
+        font-size: 36px;
+        letter-spacing: -0.5px;
+        margin-bottom: 12px !important;
+    }
+
+    .tbr-secondary-hero .tbr-secondary-hero-title::after {
+        width: 60px;
+        height: 6px;
+        margin-top: 10px;
+    }
+
+    .tbr-secondary-hero .tbr-secondary-hero-description {
+        font-size: 16px;
+        line-height: 1.5;
+        max-width: 350px;
+    }
+
+    .tbr-secondary-hero .wp-block-cover__image-background {
+        object-position: 75% center !important;
+    }
+
+    .tbr-secondary-hero.wp-block-cover::before {
+        background: linear-gradient(
+            90deg,
+            rgba(11, 37, 51, 0.98) 0%,
+            rgba(11, 37, 51, 0.95) 35%,
+            rgba(11, 37, 51, 0.80) 70%,
+            rgba(11, 37, 51, 0.65) 100%
+        );
+    }
+}
+
+
+/* ========================================
+   SMALL MOBILE - 480PX AND BELOW
+======================================== */
+
+@media (max-width: 480px) {
+
+    .tbr-secondary-hero .tbr-secondary-hero-title {
+        font-size: 32px;
+    }
+
+    .tbr-secondary-hero .tbr-secondary-hero-content {
+        padding: 30px 20px 30px 40px !important;
+    }
+
+    .tbr-secondary-hero.wp-block-cover::after {
+        width: 25px;
+    }
+}

@@ -52,6 +52,20 @@ function tampabayrunners_styles() {
         wp_get_theme()->get('Version')
     );
 
+    wp_enqueue_style(
+        'tampabayrunners-secondary-hero',
+        get_template_directory_uri() . '/assets/css/secondary-hero.css',
+        array('tampabayrunners-style'),
+        wp_get_theme()->get('Version')
+    );
+
+    wp_enqueue_style(
+        'tampabayrunners-social-banner',
+        get_template_directory_uri() . '/assets/css/social-banner.css',
+        array('tampabayrunners-style'),
+        wp_get_theme()->get('Version')
+    );
+
 }
 
 add_action('wp_enqueue_scripts', 'tampabayrunners_styles');
@@ -142,6 +156,28 @@ function tampabayrunners_register_pattern_files(){
             'content' => file_get_contents(
                 get_template_directory() 
                 . '/patterns/banner.php'
+            )
+        )
+    );
+
+    register_block_pattern(
+        'tampabayrunners/secondary-hero',
+        array(
+            'title' => 'Secondary Hero',
+            'content' => file_get_contents(
+                get_template_directory() 
+                . '/patterns/secondary-hero.php'
+            )
+        )
+    );
+
+    register_block_pattern(
+        'tampabayrunners/social-banner',
+        array(
+            'title' => 'Social Banner',
+            'content' => file_get_contents(
+                get_template_directory() 
+                . '/patterns/social-banner.php'
             )
         )
     );

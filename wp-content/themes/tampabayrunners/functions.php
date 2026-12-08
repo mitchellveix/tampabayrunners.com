@@ -66,6 +66,13 @@ function tampabayrunners_styles() {
         wp_get_theme()->get('Version')
     );
 
+    wp_enqueue_style(
+        'tampabayrunners-club-history-timeline',
+        get_template_directory_uri() . '/assets/css/club-history-timeline.css',
+        array('tampabayrunners-style'),
+        wp_get_theme()->get('Version')
+    );
+
 }
 
 add_action('wp_enqueue_scripts', 'tampabayrunners_styles');

@@ -1,0 +1,47 @@
+.cool-vertical-timeline-body .timeline-content .story-time p {
+    background-color: #e3ff86;
+    text-align: center;
+    vertical-align: middle;
+    border-radius: 30px;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.cool-vertical-timeline-body.one-sided.left .timeline-content .story-time {
+    margin-top: 15px !important;
+}
+
+.cool-vertical-timeline-body {
+    max-width: 100% !important;
+}
+
+.story-content {
+    h3 {
+        font-family: "Montserrat", sans-serif !important;
+    }
+}
+
+.ctlb-new-design.cool-vertical-timeline-body.ctlb-wrapper .timeline-content .ctl-row .story-details:before {
+    top: 28px !important;
+}
+
+@media (max-width: 768px) {
+    .cool-vertical-timeline-body .timeline-content .story-time p {
+        padding: 10px;
+    }
+
+    .ctlb-new-design.cool-vertical-timeline-body.ctlb-wrapper .timeline-content .ctl-row .story-details:before {
+        top: 32px !important;
+    }
+
+    .ctlb-new-design.cool-vertical-timeline-body.ctlb-wrapper .timeline-content.icon-false .timeline-block-icon svg {
+        margin-top: 9px !important;
+    }
+}
+
+@media (max-width: 550px) {
+    .timeline-main, .history-content-main {
+        padding-left: 25px !important;
+        padding-right: 25px !important;
+    }
+}

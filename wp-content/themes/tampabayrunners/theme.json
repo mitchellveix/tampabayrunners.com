@@ -7,7 +7,7 @@
         "appearanceTools": true,
 
         "color": {
-            "custom": false,
+            "custom": true,
             
             "palette": [
                 {

@@ -35,7 +35,13 @@ Text Domain: tampabayrunners
 }
 
 .form-content-main {
-    input, textarea {
+    input, textarea, .select2-selection {
+        background-color: var(--wp--preset--color--surface);
+        border-radius: 5px !important;
+        border-color: #b2c5d1;
+    }
+
+    .forminator-ui#forminator-module-383.forminator-design--default .forminator-select2 + .forminator-select .selection .select2-selection--multiple[role="combobox"] {
         background-color: var(--wp--preset--color--surface);
         border-radius: 5px !important;
         border-color: #b2c5d1;

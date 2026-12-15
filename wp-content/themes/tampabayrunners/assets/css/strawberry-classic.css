@@ -1,0 +1,180 @@
+.strawberry-classic-row1-main {
+    .divider {
+        display: block;
+        width: 75px !important;
+        max-width: 75px !important;
+        height: 7px;
+        background: var(--wp--preset--color--accent);
+        border: 0 !important;
+        border-radius: 10px;
+        opacity: 1;
+        margin: 12px 0 !important;
+    } 
+}
+
+@media (max-width: 1000px) {
+    .info-weather-columns {
+        flex-direction: column !important;
+    }
+}
+
+@media (max-width: 630px) {
+    .strawberry-classic-row1-main, .strawberry-classic-row2-main, .strawberry-classic-row3-main, .strawberry-classic-row4-main {
+        padding-left: 25px !important;
+        padding-right: 25px !important;
+    }
+}
+
+.race-options-main {
+    .divider {
+        display: block;
+        width: 75px !important;
+        max-width: 75px !important;
+        height: 7px;
+        background: var(--wp--preset--color--accent);
+        border: 0 !important;
+        border-radius: 10px;
+        opacity: 1;
+        margin: 12px 0 0 0 !important;
+    }
+}
+
+/* MAIN RACE OPTIONS COLUMNS */
+.race-options-main > .wp-block-columns {
+    display: flex;
+    flex-wrap: wrap !important;
+    align-items: stretch;
+    gap: 25px;
+}
+
+/* DIRECT CHILD COLUMNS ONLY */
+.race-options-main > .wp-block-columns > .wp-block-column {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* DESKTOP DIVIDERS */
+.race-options-main > .wp-block-columns > .wp-block-column:not(:first-child) {
+    border-left: 1px solid #b8d5e3;
+    padding-left: 30px;
+}
+
+/* TABLET */
+@media (max-width: 1300px) {
+
+    /* Race Options heading gets its own row */
+    .race-options-main > .wp-block-columns > .wp-block-column:first-child {
+        flex: 0 0 100% !important;
+    }
+
+    /* Keep all three distances on the same row */
+    .race-options-main > .wp-block-columns > .wp-block-column:not(:first-child) {
+        flex: 1 1 0 !important;
+        padding-left: 20px;
+        border-top: none;
+    }
+
+    /* Remove divider before 5K */
+    .race-options-main > .wp-block-columns > .wp-block-column:nth-child(2) {
+        border-left: none;
+        padding-left: 0;
+    }
+    
+    .race-options-main {
+        .race-icon {
+            flex-basis: 25px !important;
+        }
+    }
+}
+
+/* MOBILE */
+@media (max-width: 925px) {
+
+    .race-options-main > .wp-block-columns {
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+
+    .race-options-main > .wp-block-columns > .wp-block-column {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Replace vertical dividers with horizontal dividers */
+    .race-options-main > .wp-block-columns > .wp-block-column:nth-child(n+3) {
+        border-left: none;
+        border-top: 1px solid #b8d5e3;
+        padding-left: 0;
+        padding-top: 20px;
+    }
+
+    /* Remove divider before 5K */
+    .race-options-main > .wp-block-columns > .wp-block-column:nth-child(2) {
+        border: none;
+        padding-left: 0;
+        padding-top: 0;
+    }
+}
+
+.strawberry-classic-row3-main {
+    .divider {
+        display: block;
+        width: 75px !important;
+        max-width: 75px !important;
+        height: 7px;
+        background: var(--wp--preset--color--accent);
+        border: 0 !important;
+        border-radius: 10px;
+        opacity: 1;
+        margin: 12px 0 !important;
+    }
+
+    .wp-block-accordion-item {
+        border: 2px solid #e0e3ea;
+        border-radius: 10px;
+        padding: 10px 15px;
+        background-color: #fafbfd;
+
+        .wp-block-accordion-panel {
+            padding: 10px 15px;
+        }
+    }
+}
+
+.strawberry-classic-row4-main {
+    .course-map {
+        color: var(--wp--preset--color--primary) !important;
+        max-width: 230px;
+        text-align: center;
+
+        a {
+            text-decoration: none !important;
+        }
+    }
+}
+
+/* Breakpoint 1: 2 columns on top row, 3rd column on its own row */
+@media (max-width: 1300px) {
+  .wp-block-columns.columns-main {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .wp-block-columns.columns-main > .wp-block-column:nth-child(3) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* Breakpoint 2: All 3 columns stack onto their own rows */
+@media (max-width: 850px) {
+  .wp-block-columns.columns-main {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .wp-block-columns.columns-main > .wp-block-column:nth-child(3) {
+    grid-column: auto !important;
+  }
+}

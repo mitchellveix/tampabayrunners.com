@@ -87,6 +87,13 @@ function tampabayrunners_styles() {
         wp_get_theme()->get('Version')
     );
 
+    wp_enqueue_style(
+        'tampabayrunners-strawberry-classic',
+        get_template_directory_uri() . '/assets/css/strawberry-classic.css',
+        array('tampabayrunners-style'),
+        wp_get_theme()->get('Version')
+    );
+
 }
 
 add_action('wp_enqueue_scripts', 'tampabayrunners_styles');

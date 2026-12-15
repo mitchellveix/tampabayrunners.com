@@ -1,0 +1,51 @@
+.tbr-weather {
+  background: var(--wp--preset--color--surface);
+  color: #102337;
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  font-family: inherit;
+}
+
+.tbr-weather h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.tbr-weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+#tbr-icon {
+  font-size: 42px;
+}
+
+#tbr-temp {
+  font-size: 36px;
+  font-weight: 800;
+}
+
+#tbr-condition {
+  margin: 10px 0;
+}
+
+.tbr-weather-range {
+  border-top: 1px solid #cbdde9;
+  padding-top: 15px;
+  font-size: 14px;
+}
+
+.tbr-weather a {
+  display: inline-block;
+  margin-top: 18px;
+  color: #0878c9;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+p:empty {
+  display: none;
+}

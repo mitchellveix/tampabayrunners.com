@@ -1,0 +1,225 @@
+
+/* =========================================
+   TBR RACE WRITE-UP ARCHIVE
+========================================= */
+
+/* Query Loop grid */
+.tbr-race-grid .wp-block-post-template {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Individual race card */
+.tbr-race-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 !important;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Card hover */
+.tbr-race-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.14);
+}
+
+/* Featured image */
+.tbr-race-image {
+    width: 100%;
+    margin: 0 !important;
+    overflow: hidden;
+}
+
+.tbr-race-image img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    margin: 0;
+    object-position: center 15%;
+}
+
+/* Card content */
+.tbr-race-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px 20px 20px;
+}
+
+/* Race date */
+.tbr-race-date {
+    margin: 0 0 8px !important;
+    color: #68747a;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Race location */
+.tbr-race-runner {
+    margin: 0 0 5px !important;
+    color: var(--wp--preset--color--secondary);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Race title */
+.tbr-race-title {
+    margin: 10px 0 !important;
+    color: var(--wp--preset--color--primary);
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.15;
+}
+
+.tbr-race-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.tbr-race-title a:hover {
+    color: var(--wp--preset--color--secondary);
+}
+
+/* Race summary */
+.tbr-race-summary {
+    margin: 0 0 16px !important;
+    color: #20272b;
+    font-size: 15px;
+    line-height: 1.4;
+    padding-bottom: 15px;
+}
+
+/* Read More button wrapper */
+.tbr-race-read-more {
+    margin-top: 10px !important;
+    padding-top: 0;
+    margin-left: 0 !important;
+}
+
+/* Read More button */
+.tbr-race-read-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 24px;
+    background: #b7f000;
+    color: #14232a !important;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.tbr-race-read-more a:hover {
+    background: #a2d900;
+    color: #14232a !important;
+    transform: translateY(-2px);
+}
+
+.tbr-pagination {
+    padding-top: 30px;
+
+    .wp-block-query-pagination-numbers {
+    display: flex;
+    gap: 12px;
+    }
+
+    .page-numbers {
+        color: var(--wp--preset--color--primary);
+        font-weight: 700;
+        text-decoration: none !important;
+        padding: 6px 18px;
+        margin: 0;
+    }
+
+    .current {
+        background: var(--wp--preset--color--accent);
+        border-radius: 10px;
+    }
+
+    .wp-block-query-pagination-next, .wp-block-query-pagination-previous {
+        text-decoration: none !important;
+        color: var(--wp--preset--color--primary) !important;
+        border: 1px solid #e2e4e3;
+        padding: 5px 12px;
+        border-radius: 4px;
+        background-color: #ffffff;
+    }
+
+    .wp-block-query-pagination-next {
+        margin-left: 10px;
+    }
+
+    .wp-block-query-pagination-previous {
+        margin-right: 10px;
+    }
+
+    /* Hide default pagination arrows */
+    .wp-block-query-pagination-previous .wp-block-query-pagination-previous-arrow,
+    .wp-block-query-pagination-next .wp-block-query-pagination-next-arrow {
+        display: none;
+    }
+
+    /* Add custom previous arrow */
+    .wp-block-query-pagination-previous::before {
+        content: "❮";
+        padding: 5px;
+    }
+
+    /* Add custom next arrow */
+    .wp-block-query-pagination-next::after {
+        content: "❯";
+        padding: 5px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+/* Tablet */
+@media (max-width: 900px) {
+    .tbr-race-grid .wp-block-post-template {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .latest-writeups-main {
+        padding-left: 25px !important;
+        padding-right: 25px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .tbr-race-grid .wp-block-post-template {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .tbr-race-image img {
+        height: 200px;
+    }
+
+    .tbr-race-card-content {
+        padding: 16px;
+    }
+
+    .tbr-race-title {
+        font-size: 21px;
+    }
+}

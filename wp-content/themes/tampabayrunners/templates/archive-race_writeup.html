@@ -1,0 +1,67 @@
+<!-- wp:template-part {"slug":"header","theme":"tampabayrunners","area":"uncategorized"} /-->
+
+<!-- wp:cover {"url":"http://tampa-bay-runners.local/wp-content/uploads/2026/12/contact-secondary-hero.jpg","id":373,"alt":"View of runners shoes while running","dimRatio":0,"isUserOverlayColor":true,"minHeight":300,"sizeSlug":"full","metadata":{"categories":[],"patternName":"core/block/376","name":"Secondary Hero"},"className":"tbr-secondary-hero","layout":{"type":"default"}} -->
+<div class="wp-block-cover tbr-secondary-hero" style="min-height:300px"><img class="wp-block-cover__image-background wp-image-373 size-full" alt="View of runners shoes while running" src="http://tampa-bay-runners.local/wp-content/uploads/2026/12/contact-secondary-hero.jpg" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:group {"className":"tbr-secondary-hero-content","style":{"spacing":{"margin":{"top":"0px","bottom":"0px"},"padding":{"right":"0px","left":"0px","top":"0px","bottom":"0px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group tbr-secondary-hero-content" style="margin-top:0px;margin-bottom:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px"><!-- wp:heading {"level":1,"className":"tbr-secondary-hero-title","style":{"typography":{"textAlign":"left"}}} -->
+<h1 class="wp-block-heading has-text-align-left tbr-secondary-hero-title">Race<br>Write-Ups</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"tbr-secondary-hero-description"} -->
+<p class="tbr-secondary-hero-description">Race recaps, stories, and highlights from Tampa Bay Runners events and the running community.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:group {"className":"latest-writeups-main","style":{"spacing":{"padding":{"top":"40px","bottom":"40px","left":"75px","right":"75px"}}},"backgroundColor":"surface-alt","layout":{"type":"default"}} -->
+<div class="wp-block-group latest-writeups-main has-surface-alt-background-color has-background" style="padding-top:40px;padding-right:75px;padding-bottom:40px;padding-left:75px"><!-- wp:heading {"style":{"spacing":{"padding":{"bottom":"40px"}},"typography":{"fontSize":"33px"}}} -->
+<h2 class="wp-block-heading" style="padding-bottom:40px;font-size:33px"><strong>Latest Race Write-Ups</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:query {"queryId":9,"query":{"perPage":6,"pages":0,"offset":0,"postType":"race_writeup","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"taxQuery":null,"parents":[],"format":[],"excludeCurrent":null},"className":"tbr-race-grid"} -->
+<div class="wp-block-query tbr-race-grid"><!-- wp:post-template {"style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:group {"className":"tbr-race-card","layout":{"type":"constrained"}} -->
+<div class="wp-block-group tbr-race-card"><!-- wp:post-featured-image {"isLink":true,"className":"tbr-race-image"} /-->
+
+<!-- wp:group {"className":"tbr-race-card-content","layout":{"type":"constrained"}} -->
+<div class="wp-block-group tbr-race-card-content"><!-- wp:columns {"verticalAlignment":null,"isStackedOnMobile":false,"style":{"spacing":{"blockGap":{"left":"10px"}}}} -->
+<div class="wp-block-columns is-not-stacked-on-mobile"><!-- wp:column {"width":"25px"} -->
+<div class="wp-block-column" style="flex-basis:25px"><!-- wp:image {"id":616,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="http://tampa-bay-runners.local/wp-content/uploads/2026/12/running-distance.png" alt="" class="wp-image-616"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":""} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:shortcode -->
+[tbr_race_field field="race_runner" class="tbr-race-runner"]
+<!-- /wp:shortcode --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:post-title {"isLink":true,"className":"tbr-race-title"} /-->
+
+<!-- wp:shortcode -->
+[tbr_race_field field="race_summary" limit="200" class="tbr-race-summary"]
+<!-- /wp:shortcode -->
+
+<!-- wp:read-more {"className":"tbr-race-read-more"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"arrow","showLabel":false,"className":"tbr-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"placeholder":"Add text or blocks that will display when a query returns no results."} -->
+<p></p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","theme":"tampabayrunners","area":"uncategorized"} /-->

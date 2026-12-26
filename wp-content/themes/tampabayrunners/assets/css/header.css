@@ -31,6 +31,10 @@
             justify-content: center !important;
         }
 
+        .wp-block-navigation__container {
+            justify-content: center !important;
+        }
+
         .wp-block-buttons {
             padding-top: 10px;
             justify-content: center !important;

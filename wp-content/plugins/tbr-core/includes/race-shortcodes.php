@@ -79,7 +79,12 @@ function tbr_race_field_shortcode( $atts ) {
         return '';
     }
 
-    $value = get_field( $atts['field'], $post_id );
+    // Get raw value for race summary to avoid double formatting.
+    $value = get_field(
+        $atts['field'],
+        $post_id,
+        'race_summary' !== $atts['field']
+    );
 
     if ( empty( $value ) || ! is_scalar( $value ) ) {
         return '';
@@ -132,8 +137,8 @@ function tbr_race_field_shortcode( $atts ) {
             $value = rtrim( $value ) . '...';
         }
 
-        // Escape content and preserve line breaks.
-        $value = nl2br( esc_html( $value ) );
+        // Escape content and automatically create paragraphs.
+        $value = wpautop( esc_html( $value ) );
     }
 
 

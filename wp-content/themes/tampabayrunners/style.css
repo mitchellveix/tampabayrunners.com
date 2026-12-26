@@ -66,3 +66,90 @@ Text Domain: tampabayrunners
         padding-right: 25px !important;
     }
 }
+
+.forminator-ui#forminator-module-383.forminator-design--default .forminator-label {
+    font-size: 12px !important;
+    font-family: inherit !important;
+    font-weight: 700 !important;
+}
+
+.forminator-ui#forminator-module-383.forminator-design--default .forminator-label .forminator-required {
+    color: #E51919;
+}
+
+.forminator-ui#forminator-module-383.forminator-design--default .forminator-description, .forminator-ui#forminator-module-383.forminator-design--default .forminator-description p {
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 400;
+}
+
+.forminator-ui#forminator-module-383.forminator-design--default select.forminator-select2 + .forminator-select .selection .select2-selection--multiple[role="combobox"] .select2-selection__placeholder {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 400;
+}
+
+/* Forminator dropdown layering */
+#forminator-module-383 .forminator-field:has(.select2-container--open) {
+    position: relative;
+    z-index: 100;
+}
+
+/* Dropdown container */
+.select2-container--open {
+    z-index: 999999 !important;
+}
+
+/* Dropdown background and border */
+.select2-dropdown {
+    background-color: #e6e6e6 !important;
+    border: 1px solid #1685c5 !important;
+}
+
+/* Dropdown options */
+.select2-results__option {
+    background-color: #e6e6e6 !important;
+    color: #666 !important;
+    padding: 7px 8px !important;
+    font-size: 16px !important;
+}
+
+/* Currently highlighted option */
+.select2-results__option--highlighted {
+    background-color: #d5d5d5 !important;
+    color: #222 !important;
+}
+
+/* Selected option */
+.select2-results__option[aria-selected="true"] {
+    background-color: #d5d5d5 !important;
+    color: #222 !important;
+}
+
+.forminator-ui#forminator-module-383.forminator-design--default .forminator-error-message {
+    background-color: #F9E4E8;
+    color: #333333;
+}
+
+.forminator-ui#forminator-module-383.forminator-design--default .forminator-error-message {
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 500;
+}
+
+.forminator-select.forminator-select-dropdown-container--open .forminator-select-dropdown.forminator-dropdown--default {
+    padding: 0px !important;
+    border-style: solid;
+}
+
+.forminator-ui#forminator-module-383.forminator-design--default .forminator-select2-selections > li {
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 500;
+}
+
+.forminator-ui#forminator-module-383.forminator-design--default .forminator-radio {
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: 400;
+}
